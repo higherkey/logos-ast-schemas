@@ -89,6 +89,73 @@ function checkDungeonWorld(s, file) {
   }
 }
 
+const PF2E_DEGREES = ['critical_success', 'success', 'failure', 'critical_failure'];
+const PF2E_ATTRS = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+const PF2E_REQUIRED_MOVES = ['strike', 'stride', 'step', 'recall_knowledge', 'seek', 'cast_a_spell', 'saving_throw', 'recovery_check'];
+const PF2E_REQUIRED_PREGENS = ['fighter', 'rogue', 'cleric', 'wizard'];
+const isInt = Number.isInteger;
+
+function checkPf2e(s, file) {
+  requireKeys(s, ['id', 'title', 'version', 'license', 'attribution', 'resolution', 'dcs', 'encounter', 'conditions', 'skills', 'moves', 'gm_moves', 'pregens'], file, s.id);
+  const moves = items(s.moves, file, 'moves');
+  const pregens = items(s.pregens, file, 'pregens');
+  const gmMoves = items(s.gm_moves, file, 'gm_moves');
+  uniqueIds([moves], file, 'move');
+  uniqueIds([pregens], file, 'pregen');
+  uniqueIds([gmMoves], file, 'gm_move');
+  uniqueIds([items(s.conditions, file, 'conditions')], file, 'condition');
+  if (JSON.stringify(s.resolution?.degrees) !== JSON.stringify(PF2E_DEGREES)) fail(file, 'resolution', `degrees must be ${PF2E_DEGREES.join(', ')}`);
+  for (const id of PF2E_REQUIRED_MOVES) if (!moves.some((m) => m.id === id)) fail(file, id, 'required move is missing');
+  for (const id of PF2E_REQUIRED_PREGENS) if (!pregens.some((p) => p.id === id)) fail(file, id, 'required pregen is missing');
+  const statOk = (st) => ['attack', 'spell', 'varies', 'none'].includes(st) || st in (s.skills ?? {});
+  for (const m of moves) {
+    requireKeys(m, ['id', 'name', 'description', 'stat', 'actions', 'outcomes'], file, m.id);
+    if (!statOk(m.stat)) fail(file, m.id, `stat "${m.stat}" is not a skill or attack/spell/varies/none`);
+    for (const d of PF2E_DEGREES) if (!nonEmpty(m.outcomes?.[d])) fail(file, m.id, `empty outcome "${d}"`);
+  }
+  for (const g of gmMoves) requireKeys(g, ['id', 'name', 'description'], file, g.id);
+  for (const p of pregens) {
+    requireKeys(p, ['id', 'class_name', 'name', 'level', 'ancestry', 'background', 'stats', 'max_hp', 'ac', 'speed', 'perception', 'saves', 'skills', 'strikes', 'feats', 'look'], file, p.id);
+    for (const k of ['level', 'max_hp', 'ac', 'speed']) if (!isInt(p[k]) || p[k] <= 0) fail(file, p.id, `${k} "${p[k]}" is not a positive integer`);
+    for (const st of PF2E_ATTRS) if (!isInt(p.stats?.[st])) fail(file, p.id, `attribute "${st}" is not an integer`);
+    for (const sv of ['fortitude', 'reflex', 'will']) if (!isInt(p.saves?.[sv])) fail(file, p.id, `save "${sv}" is not an integer`);
+    for (const st of items(p.strikes, file, `${p.id}.strikes`)) {
+      requireKeys(st, ['name', 'attack', 'damage'], file, p.id);
+      if (!isInt(st.attack)) fail(file, p.id, `strike "${st.name}" attack is not an integer`);
+    }
+  }
+}
+
+// Stat blocks, encounters and subsystems are optional; when present every reference must resolve.
+function checkEncounters(p, file, locs) {
+  const creatures = items(p.creatures, file, 'creatures');
+  const hazards = items(p.hazards, file, 'hazards');
+  const encounters = items(p.encounters, file, 'encounters');
+  uniqueIds([creatures], file, 'creature');
+  uniqueIds([hazards], file, 'hazard');
+  uniqueIds([encounters, items(p.subsystems, file, 'subsystems')], file, 'encounter/subsystem');
+  for (const c of creatures) {
+    requireKeys(c, ['id', 'name', 'level', 'perception', 'ac', 'saves', 'hp', 'speed', 'strikes'], file, c.id);
+    for (const k of ['level', 'perception', 'ac', 'hp']) if (!isInt(c[k])) fail(file, c.id, `${k} is not an integer`);
+  }
+  for (const h of hazards) requireKeys(h, ['id', 'name', 'level', 'complexity', 'disable', 'trigger', 'effect'], file, h.id);
+  const cids = new Set(creatures.map((c) => c.id));
+  const hids = new Set(hazards.map((h) => h.id));
+  for (const e of encounters) {
+    requireKeys(e, ['id', 'name', 'location_id', 'threat', 'xp', 'creatures'], file, e.id);
+    if (!locs.has(e.location_id)) fail(file, e.id, `unknown location_id "${e.location_id}"`);
+    for (const c of items(e.creatures, file, `${e.id}.creatures`)) {
+      if (!cids.has(c.creature_id)) fail(file, e.id, `unknown creature_id "${c.creature_id}"`);
+      if (!isInt(c.count) || c.count <= 0) fail(file, e.id, `count for "${c.creature_id}" is not a positive integer`);
+    }
+    for (const h of e.hazards ?? []) if (!hids.has(h)) fail(file, e.id, `unknown hazard "${h}"`);
+  }
+  for (const sub of items(p.subsystems, file, 'subsystems')) {
+    requireKeys(sub, ['id', 'name', 'type', 'goal', 'checks', 'results'], file, sub.id);
+    if (sub.location_id && !locs.has(sub.location_id)) fail(file, sub.id, `unknown location_id "${sub.location_id}"`);
+  }
+}
+
 function checkPack(p, file, schemaIds) {
   requireKeys(p, ['id', 'title', 'system_id', 'license', 'opening_scene', 'locations', 'npcs', 'threats', 'gm_notes'], file, p.id);
   if (p.player_intro !== undefined && p.player_intro !== null) {
@@ -108,6 +175,7 @@ function checkPack(p, file, schemaIds) {
   for (const l of locations) requireKeys(l, ['id', 'name', 'description'], file, l.id);
   for (const n of npcs) requireKeys(n, ['id', 'name', 'description', 'wants'], file, n.id);
   for (const t of threats) requireKeys(t, ['id', 'text'], file, t.id);
+  checkEncounters(p, file, locs);
 }
 
 const schemaIndex = load('schemas/index.json');
@@ -126,6 +194,7 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   if (s.id !== entry.id) fail(file, entry.id, `id mismatch "${s.id}"`);
   if (entry.moves_count !== s.moves?.length) fail('schemas/index.json', entry.id, `moves_count ${entry.moves_count} but ${file} has ${s.moves?.length} moves`);
   if (entry.id === 'dungeon_world_v1') checkDungeonWorld(s, file);
+  if (entry.id === 'pf2e_v1') checkPf2e(s, file);
 }
 
 // Every schema file on disk must be listed, or Pages serves it with no catalog entry.
