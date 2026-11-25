@@ -5,6 +5,17 @@
   "version": "v0.1.0",
   "license": "CC-BY-3.0",
   "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
+  "resolution": {
+    "inputs": {"modifier": {"min": 0, "max": 6}},
+    "dice": {"pool": {"count": "modifier if modifier > 0 else 2", "sides": 6}},
+    "total": "max(pool) if modifier > 0 else min(pool)",
+    "tiers": [
+      {"id": "critical", "when": "modifier > 0 and count(pool, 6) >= 2"},
+      {"id": "full", "when": "total == 6"},
+      {"id": "partial", "when": "total >= 4"},
+      {"id": "bad", "when": "true"}
+    ]
+  },
   "moves": [
     {"id":"hunt","name":"Hunt","description":"Track a target, take aim from a distance, or gather information on someone's whereabouts.","stat":"insight"},
     {"id":"study","name":"Study","description":"Scrutinize details, research a topic, or examine a person or document closely.","stat":"insight"},

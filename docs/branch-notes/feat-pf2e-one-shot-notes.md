@@ -1,4 +1,8 @@
-# feat/pf2e-one-shot
+# feat/pf2e-one-shot (and feat/data-driven-rules, stacked on it)
+
+`feat/data-driven-rules` adds executable `resolution` blocks to Dungeon World, PF2e and FitD, and the content check
+now validates any `resolution` block and requires move outcomes to be keyed by its tier ids. logos-core runs these
+blocks (`rules_engine.py`, same branch name).
 
 Add a playable Pathfinder Second Edition system and The Saltmarrow Bell one-shot.
 

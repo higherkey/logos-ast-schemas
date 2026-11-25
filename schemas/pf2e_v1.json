@@ -7,10 +7,20 @@
   "attribution": "Rules summarised in original wording from Pathfinder Player Core (c) 2023 Paizo Inc. and Pathfinder GM Core (c) 2023 Paizo Inc., used under the ORC License. Not the original text. Not affiliated with or endorsed by Paizo Inc.",
   "function_contract": "pf2e_eval(roll_total: int, natural_roll: int, dc: int)",
   "resolution": {
-    "dice": "1d20",
+    "inputs": {"modifier": {"min": -10, "max": 40}, "dc": {"min": 0, "max": 60, "required": true}},
+    "dice": {"d20": "1d20"},
+    "total": "sum(d20) + modifier",
+    "tiers": [
+      {"id": "critical_success", "when": "total >= dc + 10"},
+      {"id": "success", "when": "total >= dc"},
+      {"id": "failure", "when": "total > dc - 10"},
+      {"id": "critical_failure", "when": "true"}
+    ],
+    "shifts": [{"when": "max(d20) == 20", "by": 1}, {"when": "max(d20) == 1", "by": -1}]
+  },
+  "character_rules": {
     "modifier": "attribute modifier + proficiency bonus + item, circumstance and status bonuses - penalties",
     "proficiency": {"untrained": 0, "trained": 2, "expert": 4, "master": 6, "legendary": 8, "add_level_when_trained": true},
-    "degrees": ["critical_success", "success", "failure", "critical_failure"],
     "rule": "Meet or beat the DC for a success; beat it by 10 or more for a critical success. Miss it for a failure; miss by 10 or more for a critical failure. A natural 20 improves the result one degree and a natural 1 worsens it one degree."
   },
   "dcs": {

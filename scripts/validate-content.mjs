@@ -89,7 +89,68 @@ function checkDungeonWorld(s, file) {
   }
 }
 
-const PF2E_DEGREES = ['critical_success', 'success', 'failure', 'critical_failure'];
+// Mirrors logos-core rules_engine.check_resolution so a bad file fails here, before any table loads it.
+const HELPERS = new Set(['sum', 'min', 'max', 'len', 'count']);
+const WORDS = new Set(['and', 'or', 'not', 'if', 'else', 'true', 'false', 'True', 'False']);
+const TOKEN = /\s*(\/\/|==|!=|<=|>=|[-+*/%<>(),]|\d+|[A-Za-z_]\w*)/y;
+
+function checkFormula(text, names, file, where, lists = new Set()) {
+  if (!nonEmpty(text) || text.length > 300) return fail(file, where, 'formula must be a non-empty string of at most 300 characters');
+  const toks = [];
+  TOKEN.lastIndex = 0;
+  while (TOKEN.lastIndex < text.length) {
+    const at = TOKEN.lastIndex;
+    const m = TOKEN.exec(text);
+    if (!m) { if (text.slice(at).trim()) return fail(file, where, `cannot read formula at "${text.slice(at, at + 10)}"`); break; }
+    toks.push(m[1]);
+  }
+  toks.forEach((t, i) => {
+    if (t === '*' && toks[i + 1] === '*') fail(file, where, '** is not allowed in formulas');
+    if (!/^[A-Za-z_]/.test(t) || WORDS.has(t)) return;
+    if (HELPERS.has(t)) { if (toks[i + 1] !== '(') fail(file, where, `helper "${t}" must be called`); return; }
+    if (!names.has(t)) return fail(file, where, `unknown name "${t}"`);
+    if (lists.has(t) && !(['(', ','].includes(toks[i - 1]) && [')', ','].includes(toks[i + 1]))) fail(file, where, `dice "${t}" must be wrapped in a helper such as sum(${t})`);
+  });
+}
+
+function checkResolution(r, file) {
+  const where = 'resolution';
+  if (!r || typeof r !== 'object' || Array.isArray(r)) return fail(file, where, 'must be an object');
+  const inputs = r.inputs ?? {};
+  for (const [k, b] of Object.entries(inputs))
+    if (!isInt(b?.min) || !isInt(b?.max) || b.min > b.max) fail(file, `${where}.inputs.${k}`, 'needs integer min <= max');
+  const inputNames = new Set([...Object.keys(inputs), 'modifier']);
+  const dice = r.dice && typeof r.dice === 'object' ? r.dice : {};
+  if (!Object.keys(dice).length) fail(file, where, 'dice must name at least one roll');
+  for (const [k, spec] of Object.entries(dice)) {
+    if (inputNames.has(k) || HELPERS.has(k) || WORDS.has(k) || k === 'total') fail(file, `${where}.dice.${k}`, 'name clashes with another name');
+    if (typeof spec === 'string') {
+      const m = /^(\d{0,2})d(\d{1,4})$/.exec(spec);
+      if (!m || +(m[1] || 1) < 1 || +(m[1] || 1) > 50 || +m[2] < 1 || +m[2] > 1000) fail(file, `${where}.dice.${k}`, 'dice must be NdS with N 1-50 and S 1-1000');
+    } else if (spec && typeof spec === 'object' && isInt(spec.sides) && spec.sides >= 1 && spec.sides <= 1000) {
+      checkFormula(spec.count, inputNames, file, `${where}.dice.${k}.count`);
+    } else fail(file, `${where}.dice.${k}`, 'dice must be "NdS" or {"count": formula, "sides": S}');
+  }
+  const lists = new Set(Object.keys(dice));
+  const base = new Set([...inputNames, ...lists]);
+  const withTotal = new Set([...base, 'total']);
+  checkFormula(r.total, base, file, `${where}.total`, lists);
+  const tiers = items(r.tiers, file, `${where}.tiers`);
+  if (!tiers.length) fail(file, where, 'tiers must be a non-empty list');
+  uniqueIds([tiers], file, 'tier');
+  for (const t of tiers) {
+    if (!nonEmpty(t.id)) fail(file, `${where}.tiers`, 'tier needs an id');
+    checkFormula(t.when, withTotal, file, `${where}.tiers.${t.id}`, lists);
+  }
+  if (tiers.length && !['true', 'True'].includes(String(tiers.at(-1).when).trim())) fail(file, where, 'the last tier must be the catch-all "true"');
+  for (const [i, s] of items(r.shifts, file, `${where}.shifts`).entries()) {
+    if (!isInt(s.by)) fail(file, `${where}.shifts[${i}]`, 'shift needs an integer "by"');
+    checkFormula(s.when, withTotal, file, `${where}.shifts[${i}]`, lists);
+  }
+  return tiers.map((t) => t.id);
+}
+
+const PF2E_DEGREES =['critical_success', 'success', 'failure', 'critical_failure'];
 const PF2E_ATTRS = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
 const PF2E_REQUIRED_MOVES = ['strike', 'stride', 'step', 'recall_knowledge', 'seek', 'cast_a_spell', 'saving_throw', 'recovery_check'];
 const PF2E_REQUIRED_PREGENS = ['fighter', 'rogue', 'cleric', 'wizard'];
@@ -104,7 +165,7 @@ function checkPf2e(s, file) {
   uniqueIds([pregens], file, 'pregen');
   uniqueIds([gmMoves], file, 'gm_move');
   uniqueIds([items(s.conditions, file, 'conditions')], file, 'condition');
-  if (JSON.stringify(s.resolution?.degrees) !== JSON.stringify(PF2E_DEGREES)) fail(file, 'resolution', `degrees must be ${PF2E_DEGREES.join(', ')}`);
+  if (JSON.stringify((s.resolution?.tiers ?? []).map((t) => t?.id)) !== JSON.stringify(PF2E_DEGREES)) fail(file, 'resolution', `tiers must be ${PF2E_DEGREES.join(', ')}`);
   for (const id of PF2E_REQUIRED_MOVES) if (!moves.some((m) => m.id === id)) fail(file, id, 'required move is missing');
   for (const id of PF2E_REQUIRED_PREGENS) if (!pregens.some((p) => p.id === id)) fail(file, id, 'required pregen is missing');
   const statOk = (st) => ['attack', 'spell', 'varies', 'none'].includes(st) || st in (s.skills ?? {});
@@ -193,6 +254,15 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   schemaCount++;
   if (s.id !== entry.id) fail(file, entry.id, `id mismatch "${s.id}"`);
   if (entry.moves_count !== s.moves?.length) fail('schemas/index.json', entry.id, `moves_count ${entry.moves_count} but ${file} has ${s.moves?.length} moves`);
+  // Any system with rules: move outcomes must be keyed by exactly its tier ids.
+  if (s.resolution !== undefined) {
+    const tierIds = checkResolution(s.resolution, file) ?? [];
+    for (const m of items(s.moves, file, 'moves')) {
+      if (m.outcomes === undefined) continue;
+      const keys = Object.keys(m.outcomes ?? {});
+      if (keys.length !== tierIds.length || !tierIds.every((t) => keys.includes(t))) fail(file, m.id, `outcomes must be keyed by the tiers ${tierIds.join(', ')}`);
+    }
+  }
   if (entry.id === 'dungeon_world_v1') checkDungeonWorld(s, file);
   if (entry.id === 'pf2e_v1') checkPf2e(s, file);
 }
