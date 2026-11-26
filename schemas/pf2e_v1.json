@@ -8,9 +8,10 @@
   "attribution": "Rules summarised in original wording from Pathfinder Player Core (c) 2023 Paizo Inc. and Pathfinder GM Core (c) 2023 Paizo Inc., used under the ORC License. Not the original text. Not affiliated with or endorsed by Paizo Inc.",
   "function_contract": "pf2e_eval(roll_total: int, natural_roll: int, dc: int)",
   "resolution": {
-    "inputs": {"modifier": {"min": -10, "max": 40}, "dc": {"min": 0, "max": 60, "required": true}},
+    "inputs": {"modifier": {"min": -10, "max": 40}, "dc": {"min": 0, "max": 60, "required": true},
+               "attack_number": {"min": 0, "max": 9}, "agile": {"min": 0, "max": 1}, "dying": {"min": 0, "max": 4}},
     "dice": {"d20": "1d20"},
-    "total": "sum(d20) + modifier",
+    "total": "sum(d20) + modifier - min(attack_number, 2) * (4 if agile else 5)",
     "tiers": [
       {"id": "critical_success", "when": "total >= dc + 10"},
       {"id": "success", "when": "total >= dc"},
@@ -37,6 +38,17 @@
     "hero_points": "Each player starts the session with 1 Hero Point (max 3). Spend 1 to reroll a check and keep the second roll, or spend all of them when dying to stabilise at 0 HP with no wounded increase.",
     "xp_budget": {"trivial": 40, "low": 60, "moderate": 80, "severe": 120, "extreme": 160},
     "creature_xp_by_level_difference": {"-4": 10, "-3": 15, "-2": 20, "-1": 30, "0": 40, "1": 60, "2": 80, "3": 120, "4": 160}
+  },
+  "encounter_rules": {
+    "initiative": {"stat": "perception"},
+    "actions_per_turn": 3,
+    "attack_input": "attack_number",
+    "agile_input": "agile",
+    "zero_hp": {"condition": "dying", "base": 1, "critical_extra": 1, "plus": "wounded"},
+    "recovery": {"move": "recovery_check", "input": "dying", "dead_at": 4,
+                 "change": {"critical_success": -2, "success": -1, "failure": 1, "critical_failure": 2},
+                 "when_stable": {"wounded": 1}},
+    "foe_turn": ["strike", "strike"]
   },
   "conditions": [
     {"id": "off_guard", "name": "Off-Guard", "description": "-2 circumstance penalty to AC. Flanked, prone, grabbed and surprised creatures are usually off-guard."},
@@ -68,7 +80,7 @@
     "survival": "WIS", "thievery": "DEX", "perception": "WIS"
   },
   "moves": [
-    {"id": "strike", "name": "Strike", "against": "ac", "stat": "attack", "actions": 1, "traits": ["attack"],
+    {"id": "strike", "name": "Strike", "attack": true, "effects": {"critical_success": {"damage": "weapon", "multiplier": 2}, "success": {"damage": "weapon"}}, "against": "ac", "stat": "attack", "actions": 1, "traits": ["attack"],
      "description": "Attack a creature in reach or range with a weapon or unarmed attack, against its AC.",
      "outcomes": {"critical_success": "A critical hit: deal double damage.", "success": "A hit: deal your weapon damage.", "failure": "A miss.", "critical_failure": "A miss, and nothing else goes wrong unless the weapon says so."}},
     {"id": "stride", "name": "Stride", "roll": false, "stat": "none", "actions": 1, "traits": ["move"],
@@ -89,7 +101,7 @@
     {"id": "shove", "name": "Shove", "against": "fortitude", "stat": "athletics", "actions": 1, "traits": ["attack"],
      "description": "Push a creature away from you, rolling Athletics against its Fortitude DC.",
      "outcomes": {"critical_success": "Push it up to 10 feet; you may follow.", "success": "Push it 5 feet; you may follow.", "failure": "It holds its ground.", "critical_failure": "You fall prone."}},
-    {"id": "escape", "name": "Escape", "against": "dc", "stat": "varies", "actions": 1, "traits": ["attack"],
+    {"id": "escape", "name": "Escape", "stats": ["athletics", "acrobatics"], "against": "dc", "stat": "varies", "actions": 1, "traits": ["attack"],
      "description": "Break free from a grab or restraint, rolling Athletics, Acrobatics or an unarmed attack against the holder's DC.",
      "outcomes": {"critical_success": "You break free and may Stride 5 feet.", "success": "You break free.", "failure": "You stay held.", "critical_failure": "You stay held and cannot try to Escape again until your next turn."}},
     {"id": "demoralize", "name": "Demoralize", "against": "will", "stat": "intimidation", "actions": 1, "traits": ["auditory", "emotion", "fear", "mental"],
@@ -107,7 +119,7 @@
     {"id": "lie", "name": "Lie", "against": "perception", "stat": "deception", "actions": "varies", "traits": ["auditory", "linguistic", "mental"],
      "description": "Try to make someone believe a falsehood, against their Perception DC.",
      "outcomes": {"critical_success": "They believe you.", "success": "They believe you.", "failure": "They do not believe you and are wary of you.", "critical_failure": "They do not believe you, are wary of you, and may grow hostile."}},
-    {"id": "recall_knowledge", "name": "Recall Knowledge", "against": "dc", "stat": "varies", "actions": 1, "traits": ["concentrate", "secret"],
+    {"id": "recall_knowledge", "name": "Recall Knowledge", "stats": ["arcana", "nature", "occultism", "religion", "society", "lore"], "against": "dc", "stat": "varies", "actions": 1, "traits": ["concentrate", "secret"],
      "description": "Remember something useful about a creature, topic or situation, using the skill that fits (Arcana, Religion, Nature, Society, Occultism or a Lore).",
      "outcomes": {"critical_success": "You learn the truth and an extra useful detail.", "success": "You learn something true and useful.", "failure": "You recall nothing useful.", "critical_failure": "You recall something false and believe it."}},
     {"id": "seek", "name": "Seek", "against": "dc", "stat": "perception", "actions": 1, "traits": ["concentrate", "secret"],
@@ -122,7 +134,7 @@
     {"id": "sneak", "name": "Sneak", "against": "perception", "stat": "stealth", "actions": 1, "traits": ["move", "secret"],
      "description": "Move up to half your Speed while staying hidden, against the Perception DC of each creature.",
      "outcomes": {"critical_success": "You stay undetected.", "success": "You stay undetected.", "failure": "You become hidden instead of undetected.", "critical_failure": "You are seen."}},
-    {"id": "balance_or_climb", "name": "Balance or Climb", "against": "dc", "stat": "varies", "actions": 1, "traits": ["move"],
+    {"id": "balance_or_climb", "name": "Balance or Climb", "stats": ["acrobatics", "athletics"], "against": "dc", "stat": "varies", "actions": 1, "traits": ["move"],
      "description": "Cross narrow or slippery ground with Acrobatics, or climb a wall or rigging with Athletics, against the surface's DC.",
      "outcomes": {"critical_success": "You move at full speed.", "success": "You move carefully, at reduced speed.", "failure": "You make no progress.", "critical_failure": "You fall, or slip and land prone."}},
     {"id": "swim", "name": "Swim", "against": "dc", "stat": "athletics", "actions": 1, "traits": ["move"],
@@ -146,10 +158,10 @@
     {"id": "cast_a_spell", "name": "Cast a Spell", "against": "ac", "stat": "spell", "actions": "varies", "traits": ["concentrate", "manipulate"],
      "description": "Cast a spell you have prepared or know. Attack spells roll your spell attack against AC; others ask the target to save against your spell DC.",
      "outcomes": {"critical_success": "The spell's best effect.", "success": "The spell takes effect.", "failure": "The spell's lesser effect, if any.", "critical_failure": "The spell fails or backfires as written."}},
-    {"id": "saving_throw", "name": "Saving Throw", "trigger_only": true, "stat": "varies", "actions": "none",
+    {"id": "saving_throw", "name": "Saving Throw", "stats": ["fortitude", "reflex", "will"], "trigger_only": true, "stat": "varies", "actions": "none",
      "description": "Resist a spell, hazard or ability with Fortitude, Reflex or Will against its DC. A basic save sets damage by degree.",
      "outcomes": {"critical_success": "No effect (basic save: no damage).", "success": "A lesser effect (basic save: half damage).", "failure": "The full effect (basic save: full damage).", "critical_failure": "A worse effect (basic save: double damage)."}},
-    {"id": "recovery_check", "name": "Recovery Check", "trigger_only": true, "against": 10, "stat": "none", "actions": "none",
+    {"id": "recovery_check", "name": "Recovery Check", "dc_formula": "10 + dying", "trigger_only": true, "against": 10, "stat": "none", "actions": "none",
      "description": "While dying, at the start of each turn roll a flat d20 against DC 10 + your dying value.",
      "outcomes": {"critical_success": "Dying drops by 2.", "success": "Dying drops by 1.", "failure": "Dying rises by 1.", "critical_failure": "Dying rises by 2."}}
   ],

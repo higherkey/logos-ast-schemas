@@ -264,6 +264,29 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
     if (m.against !== undefined && !isInt(m.against) && m.against !== 'dc' && !(m.against in defenses)) fail(file, m.id, `against "${m.against}" is not a number, "dc" or a defense`);
     if (m.against === 'dc' && !s.dcs?.by_level) fail(file, m.id, 'against "dc" needs dcs.by_level');
   }
+  const tierSet = new Set((s.resolution?.tiers ?? []).map((t) => t?.id));
+  const moveIds = new Set(items(s.moves, file, 'moves').map((m) => m.id));
+  const inputs = new Set(Object.keys(s.resolution?.inputs ?? {}));
+  for (const m of items(s.moves, file, 'moves')) {
+    for (const [tier, e] of Object.entries(m.effects ?? {})) {
+      if (!tierSet.has(tier)) fail(file, m.id, `effects tier "${tier}" is not a resolution tier`);
+      if (e?.damage !== 'weapon' || (e.multiplier !== undefined && (!isInt(e.multiplier) || e.multiplier < 1 || e.multiplier > 4))) fail(file, m.id, 'effects need damage "weapon" and an optional multiplier 1-4');
+    }
+    if (m.dc_formula !== undefined) checkFormula(m.dc_formula, inputs, file, `${m.id}.dc_formula`);
+    if (m.stats !== undefined && (!Array.isArray(m.stats) || !m.stats.every(nonEmpty))) fail(file, m.id, 'stats must be a list of stat names');
+  }
+  const er = s.encounter_rules;
+  if (er !== undefined) {
+    if (!isInt(er.actions_per_turn) || er.actions_per_turn < 1) fail(file, 'encounter_rules', 'actions_per_turn must be a positive integer');
+    for (const k of ['attack_input', 'agile_input']) if (er[k] !== undefined && !inputs.has(er[k])) fail(file, 'encounter_rules', `${k} "${er[k]}" is not a resolution input`);
+    const rec = er.recovery;
+    if (rec) {
+      if (!moveIds.has(rec.move)) fail(file, 'encounter_rules.recovery', `unknown move "${rec.move}"`);
+      if (!inputs.has(rec.input)) fail(file, 'encounter_rules.recovery', `input "${rec.input}" is not a resolution input`);
+      for (const t of Object.keys(rec.change ?? {})) if (!tierSet.has(t)) fail(file, 'encounter_rules.recovery', `change tier "${t}" is not a resolution tier`);
+    }
+    for (const id of er.foe_turn ?? []) if (!moveIds.has(id)) fail(file, 'encounter_rules.foe_turn', `unknown move "${id}"`);
+  }
   if (s.resolution !== undefined) {
     const tierIds = checkResolution(s.resolution, file) ?? [];
     for (const m of items(s.moves, file, 'moves')) {
