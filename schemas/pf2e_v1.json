@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "pf2e_v1",
   "title": "Pathfinder Second Edition Rules (summarised)",
+  "short_name": "Pathfinder Second Edition",
   "version": "v0.2.0",
   "license": "ORC",
   "attribution": "Rules summarised in original wording from Pathfinder Player Core (c) 2023 Paizo Inc. and Pathfinder GM Core (c) 2023 Paizo Inc., used under the ORC License. Not the original text. Not affiliated with or endorsed by Paizo Inc.",

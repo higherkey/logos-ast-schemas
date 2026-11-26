@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "dungeon_world_v1",
   "title": "Dungeon World Moves (summarised)",
+  "short_name": "Dungeon World",
   "version": "v0.1.0",
   "license": "CC-BY-3.0",
   "attribution": "Dungeon World by Sage LaTorra and Adam Koebel, CC BY 3.0. Summarised and reworded by Project Logos; not the original text.",
