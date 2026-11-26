@@ -255,6 +255,15 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   if (s.id !== entry.id) fail(file, entry.id, `id mismatch "${s.id}"`);
   if (entry.moves_count !== s.moves?.length) fail('schemas/index.json', entry.id, `moves_count ${entry.moves_count} but ${file} has ${s.moves?.length} moves`);
   // Any system with rules: move outcomes must be keyed by exactly its tier ids.
+  for (const [k, v] of Object.entries(s.stats ?? {})) if (!nonEmpty(v)) fail(file, `stats.${k}`, 'needs a short description');
+  const defenses = s.defenses ?? {};
+  for (const [k, f] of Object.entries(defenses)) checkFormula(f, new Set(['value']), file, `defenses.${k}`);
+  for (const t of items(s.resolution?.tiers, file, 'resolution.tiers'))
+    if (t.gm !== undefined && (!['soft', 'hard'].includes(t.gm?.style) || !nonEmpty(t.gm?.fallback))) fail(file, `resolution.tiers.${t.id}`, 'gm needs style soft|hard and a fallback');
+  for (const m of items(s.moves, file, 'moves')) {
+    if (m.against !== undefined && !isInt(m.against) && m.against !== 'dc' && !(m.against in defenses)) fail(file, m.id, `against "${m.against}" is not a number, "dc" or a defense`);
+    if (m.against === 'dc' && !s.dcs?.by_level) fail(file, m.id, 'against "dc" needs dcs.by_level');
+  }
   if (s.resolution !== undefined) {
     const tierIds = checkResolution(s.resolution, file) ?? [];
     for (const m of items(s.moves, file, 'moves')) {

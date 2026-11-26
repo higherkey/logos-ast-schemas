@@ -12,9 +12,13 @@
     "total": "sum(roll) + modifier",
     "tiers": [
       {"id": "strong", "when": "total >= 10"},
-      {"id": "weak", "when": "total >= 7"},
-      {"id": "miss", "when": "true"}
+      {"id": "weak", "when": "total >= 7", "gm": {"style": "soft", "fallback": "offer_cost"}},
+      {"id": "miss", "when": "true", "gm": {"style": "hard", "fallback": "deal_damage"}}
     ]
+  },
+  "stats": {
+    "STR": "powering through", "DEX": "acting fast or nimbly", "CON": "enduring",
+    "INT": "quick thinking", "WIS": "keeping your wits", "CHA": "charm or bluff"
   },
   "moves": [
     {
@@ -90,7 +94,7 @@
       }
     },
     {
-      "id": "last_breath", "name": "Last Breath", "stat": "none",
+      "id": "last_breath", "name": "Last Breath", "stat": "none", "trigger_only": true,
       "description": "When a character drops to zero HP, they glimpse death and roll to see what happens next. No stat applies.",
       "outcomes": {
         "strong": "You cheat death and stabilise at 1 HP.",
