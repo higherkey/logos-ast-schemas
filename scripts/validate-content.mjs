@@ -275,6 +275,14 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
     if (m.dc_formula !== undefined) checkFormula(m.dc_formula, inputs, file, `${m.id}.dc_formula`);
     if (m.stats !== undefined && (!Array.isArray(m.stats) || !m.stats.every(nonEmpty))) fail(file, m.id, 'stats must be a list of stat names');
   }
+  const hp = s.hero_points;
+  if (hp !== undefined) {
+    if (!isInt(hp.start) || !isInt(hp.max) || hp.start < 0 || hp.start > hp.max) fail(file, 'hero_points', 'needs integers 0 <= start <= max');
+    if (hp.reroll && (!isInt(hp.reroll.cost) || hp.reroll.cost < 1 || !Array.isArray(hp.reroll.on) || !hp.reroll.on.every((t) => tierSet.has(t))))
+      fail(file, 'hero_points.reroll', 'needs a positive cost and "on" listing resolution tiers');
+    const clears = hp.heroic_recovery?.clears;
+    if (hp.heroic_recovery && clears !== s.encounter_rules?.zero_hp?.condition) fail(file, 'hero_points.heroic_recovery', `clears "${clears}" is not the zero_hp condition`);
+  }
   const er = s.encounter_rules;
   if (er !== undefined) {
     if (!isInt(er.actions_per_turn) || er.actions_per_turn < 1) fail(file, 'encounter_rules', 'actions_per_turn must be a positive integer');

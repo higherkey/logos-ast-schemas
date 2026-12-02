@@ -21,3 +21,6 @@ Add a playable Pathfinder Second Edition system and The Saltmarrow Bell one-shot
 - Pregen and creature numbers were hand-built from the level-1 rules and GM Core creature benchmarks. Check them against Player Core before release.
 - Pack fields `creatures`, `hazards`, `encounters`, `subsystems` and `treasure` are new. The wrapper's `PackData` ignores them until encounter mode lands.
 - The site dashboard does not list campaigns yet.
+
+## Hero Points
+- `hero_points` block added to pf2e_v1, checked by the content check (start <= max, reroll tiers, cleared condition).

@@ -39,6 +39,11 @@
     "xp_budget": {"trivial": 40, "low": 60, "moderate": 80, "severe": 120, "extreme": 160},
     "creature_xp_by_level_difference": {"-4": 10, "-3": 15, "-2": 20, "-1": 30, "0": 40, "1": 60, "2": 80, "3": 120, "4": 160}
   },
+  "hero_points": {
+    "start": 1, "max": 3,
+    "reroll": {"cost": 1, "on": ["failure", "critical_failure"]},
+    "heroic_recovery": {"clears": "dying"}
+  },
   "encounter_rules": {
     "initiative": {"stat": "perception"},
     "actions_per_turn": 3,
