@@ -22,12 +22,12 @@
       "moves_count": 12,
       "name": "Forged in the Dark",
       "engine_family": "d6 Pool System",
-      "version": "v0.1.0",
+      "version": "v0.2.0",
       "license": "Creative Commons Attribution 3.0",
       "license_type": "CC-BY-3.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Dice pool action evaluation schema. Evaluates Nd6 pool, highest die check (66 Crit, 6 Full, 4-5 Partial, 1-3 Bad), and 0-Rating 2d6 keep-lowest exception rules.",
+      "description": "Dice pool action evaluation schema with Nd6 pools (2d6 keep-lowest at 0 rating), four outcome tiers, action/attribute fallback, GM consequences and four scoundrel pregens.",
       "schema_file": "schemas/fitd_v1.json",
       "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
       "operators": ["dice_pool", "keep_highest", "keep_lowest", "multi_six_check"]
@@ -49,18 +49,18 @@
     },
     {
       "id": "d20_srd_v1",
-      "moves_count": 11,
-      "name": "Generic d20 System Reference",
+      "moves_count": 13,
+      "name": "5e System Reference (SRD)",
       "engine_family": "d20 System",
-      "version": "v0.1.0",
+      "version": "v0.2.0",
       "license": "Creative Commons Attribution 4.0",
       "license_type": "CC-BY-4.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Baseline d20 + Modifiers vs DC evaluation schema featuring Advantage / Disadvantage resolution and Critical Hit/Miss threshold rules.",
+      "description": "5e System Reference Document rules summarised in original wording: 1d20 + modifier vs DC/AC, natural 20/1 criticals, one-action encounters, death saving throws and four level-1 pregens.",
       "schema_file": "schemas/d20_srd_v1.json",
       "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
-      "operators": ["1d20", "advantage_disadvantage", "gte_dc", "nat_20", "nat_1"]
+      "operators": ["1d20", "gte_dc", "nat_20", "nat_1"]
     },
     {
       "id": "dungeon_world_v1",

@@ -1,0 +1,113 @@
+{
+  "id": "hollow-barrow",
+  "title": "The Hollow Barrow",
+  "system_id": "d20_srd_v1",
+  "license": "CC-BY-4.0",
+  "party": {"level": 1, "size": 4, "length": "2-3 hours"},
+  "player_intro": {
+    "tagline": "An ancient turf barrow cracked open in last night's storm, and the sheep-warden's son went inside looking for stray lambs.",
+    "premise": "At dawn, farmer Edric Hale rode into the crossroads inn with mud to his knees: lightning split the grassy mound of Hallow Hill last night, exposing a mossy stone stair, and his young son Pip followed a stray lamb down into the dark. Worse, Edric heard iron scraping stone down there. He has offered a purse of 30 gold pieces and a cartload of autumn provisions to whoever brings Pip out alive before dusk.",
+    "whats_at_stake": [
+      "Pip is trapped somewhere inside the barrow with only a guttering tallow candle.",
+      "Grave-robbers—or whatever the old barrow was built to lock away—are stirring behind the broken seal."
+    ],
+    "how_to_play": [
+      "Say what your character tries to do in plain words. Logos chooses the matching action, rolls 1d20 plus your bonus, and checks it against the DC or AC.",
+      "Meet or beat the DC to succeed. A natural 20 is a critical success and a natural 1 is a critical failure.",
+      "In a fight everyone acts in initiative order (DEX). On your turn you take one action, and if you fall to 0 HP you roll Death Saving Throws against DC 10."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "barrow_mouth",
+    "title": "Rain at the Broken Seal",
+    "summary": "A raw trench of wet earth opens into a lintel carved with faded spears. Farmer Edric Hale waits beside a tethered mule, holding Pip's dropped wool cap. Fresh bootprints—more than one pair, and smaller clawed tracks behind them—lead down the slick stone steps into torchlit mist.",
+    "entity_ids": ["edric_hale", "goblin_scavengers"]
+  },
+  "locations": [
+    {
+      "id": "barrow_mouth",
+      "name": "The Barrow Mouth",
+      "description": "Split turf and cracked slate slabs beneath an old hawthorn tree. Rainwater trickles down a narrow stone stair into darkness. Fresh bootprints and small clawed tracks vanish inside."
+    },
+    {
+      "id": "spear_hall",
+      "name": "The Hall of Spears",
+      "description": "A vaulted stone passage lined with six rusted bronze shields and a pressure-flagged floor. A low campfire smokes in an alcove where goblin scavengers have pried open a stone coffer. A side doorway leads toward faint whimpering."
+    },
+    {
+      "id": "ward_vault",
+      "name": "The Inner Ward Vault",
+      "description": "A circular tomb with a cracked obsidian seal on the floor and four stone sarcophagi. Pip huddles behind an overturned offering basin while restless skeletons stand stiffly around a half-open grave."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "edric_hale",
+      "name": "Edric Hale",
+      "description": "Broad-handed sheep farmer in a soaked wool cloak, twisting Pip's cap in his fists.",
+      "wants": "His son Pip brought out safely before nightfall."
+    },
+    {
+      "id": "pip_hale",
+      "name": "Pip Hale",
+      "description": "Eleven years old, soot-smudged and clutching a shivering lamb behind an offering basin in the inner vault.",
+      "wants": "To stay quiet until someone chases the walking bones away and takes him home."
+    },
+    {
+      "id": "snaggletooth",
+      "name": "Snaggletooth",
+      "description": "A wiry goblin scout in a stolen kettle-helm hiding behind a fallen pillar in the Spear Hall.",
+      "wants": "To escape with a pouch of silver grave-coins without getting skewered—and might trade information about the vault trap if cornered."
+    }
+  ],
+  "threats": [
+    {
+      "id": "goblin_scavengers",
+      "text": "Goblin Scavengers: two greedy goblins crept in at dawn to loot the barrow and woke the outer ward."
+    },
+    {
+      "id": "broken_seal",
+      "text": "The Broken Seal: prying open the inner vault disturbed the skeletal guard, who block the only path to Pip."
+    }
+  ],
+  "creatures": [
+    {
+      "id": "goblin_scout", "name": "Goblin Scout", "level": 1,
+      "perception": 2, "ac": 14, "saves": {"STR": -1, "DEX": 2, "CON": 0}, "hp": 7,
+      "speed": "30 feet",
+      "strikes": [{"name": "Scimitar", "attack": 4, "damage": "1d6+2 slashing"}],
+      "description": "Nimble, cowardly scavengers who prefer ambush and flee when outnumbered or badly hurt."
+    },
+    {
+      "id": "skeleton_guard", "name": "Skeleton Guard", "level": 1,
+      "perception": 2, "ac": 13, "saves": {"STR": 0, "DEX": 2, "CON": 2}, "hp": 13,
+      "speed": "30 feet",
+      "strikes": [{"name": "Shortsword", "attack": 4, "damage": "1d6+2 piercing"}],
+      "description": "Ancient barrow sentinels animated by the broken ward. They obey whoever holds the bronze spear-seal, or fight until shattered."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "spear_hall_scuffle", "name": "Goblins in the Spear Hall", "location_id": "spear_hall",
+      "threat": "low", "xp": 100,
+      "creatures": [{"creature_id": "goblin_scout", "count": 2}],
+      "setup": "Two goblins argue over a tarnished bronze bowl beside a smoky fire.",
+      "tactics": "One darts behind the pillars while the other swings a scimitar; Snaggletooth surrenders if dropped below half HP."
+    },
+    {
+      "id": "vault_sentinels", "name": "Sentinels of the Ward Vault", "location_id": "ward_vault",
+      "threat": "moderate", "xp": 150,
+      "creatures": [{"creature_id": "skeleton_guard", "count": 2}],
+      "setup": "Two skeleton guards stand between the doorway and the offering basin where Pip is hiding.",
+      "tactics": "They advance in lockstep to bar entry until destroyed or commanded to stand down with the bronze spear-seal."
+    }
+  ],
+  "treasure": [
+    "Edric's reward: 30 gold pieces and supplies.",
+    "In the Spear Hall coffer: 18 silver pieces, a Potion of Healing (2d4+2 HP), and the bronze spear-seal (commands the vault skeletons if presented)."
+  ],
+  "gm_notes": [
+    "Trap in the Spear Hall: a loose flagstone triggers a rusted dart (Perception or Investigation DC 12 to spot, Dexterity saving throw DC 12 or 1d4 piercing). Snaggletooth knows how to step around it.",
+    "Non-violent resolution in the vault: presenting the bronze spear-seal from the Spear Hall coffer (or calling the old watchword carved on the lintel, Religion or History DC 12) makes the Skeleton Guards lower their blades."
+  ]
+}

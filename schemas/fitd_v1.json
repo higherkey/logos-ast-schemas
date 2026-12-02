@@ -3,8 +3,9 @@
   "id": "fitd_v1",
   "title": "Forged in the Dark (FitD) Action AST",
   "short_name": "Forged in the Dark",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "license": "CC-BY-3.0",
+  "attribution": "Blades in the Dark System Reference Document by John Harper (Evil Hat Productions), used under Creative Commons Attribution 3.0 (CC-BY-3.0). Summarised in original wording.",
   "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
   "resolution": {
     "inputs": {"modifier": {"min": 0, "max": 6}},
@@ -13,23 +14,206 @@
     "tiers": [
       {"id": "critical", "when": "modifier > 0 and count(pool, 6) >= 2"},
       {"id": "full", "when": "total == 6"},
-      {"id": "partial", "when": "total >= 4"},
-      {"id": "bad", "when": "true"}
+      {"id": "partial", "when": "total >= 4", "gm": {"style": "soft", "fallback": "complication"}},
+      {"id": "bad", "when": "true", "gm": {"style": "hard", "fallback": "worse_position"}}
     ]
   },
+  "stats": {
+    "hunt": "tracking, sniping or taking aim from a distance",
+    "study": "scrutinising details, documents or arcane patterns",
+    "survey": "observing a place for threats, routes and opportunities",
+    "tinker": "working with locks, traps, clocks and mechanisms",
+    "finesse": "sleight of hand, deft trickery or delicate handling",
+    "prowl": "moving unseen, sneaking, climbing and shadowing",
+    "skirmish": "close-quarters brawling, fencing and grappling",
+    "wreck": "smashing, breaching or sabotaging by brute force",
+    "attune": "opening your mind to spirits, echoes and strange forces",
+    "command": "compelling obedience through presence and intimidation",
+    "consort": "socialising with contacts, allies and street networks",
+    "sway": "persuading, charming, bluffing or deceiving",
+    "insight": "perception, analysis and technical skill",
+    "prowess": "speed, stealth and physical force",
+    "resolve": "willpower, presence and nerve"
+  },
+  "damage": {"minor": "1d3", "normal": "1d4", "severe": "1d6"},
   "moves": [
-    {"id":"hunt","name":"Hunt","description":"Track a target, take aim from a distance, or gather information on someone's whereabouts.","stat":"insight"},
-    {"id":"study","name":"Study","description":"Scrutinize details, research a topic, or examine a person or document closely.","stat":"insight"},
-    {"id":"survey","name":"Survey","description":"Observe a location or situation to spot threats, opportunities and exits.","stat":"insight"},
-    {"id":"tinker","name":"Tinker","description":"Build, repair, disable or modify a device, lock or mechanism.","stat":"insight"},
-    {"id":"finesse","name":"Finesse","description":"Use deft manual skill or graceful movement, such as picking a pocket or steering a vehicle.","stat":"prowess"},
-    {"id":"prowl","name":"Prowl","description":"Move unseen, sneak past guards, or climb and leap with stealth.","stat":"prowess"},
-    {"id":"skirmish","name":"Skirmish","description":"Fight an opponent in close physical combat.","stat":"prowess"},
-    {"id":"wreck","name":"Wreck","description":"Destroy, smash or blow something apart with force or sabotage.","stat":"prowess"},
-    {"id":"attune","name":"Attune","description":"Open your mind to the supernatural, sense spirits, or channel arcane energy.","stat":"resolve"},
-    {"id":"command","name":"Command","description":"Compel obedience through force of personality, intimidation or authority.","stat":"resolve"},
-    {"id":"consort","name":"Consort","description":"Socialize with friends and contacts to gain access, information or favors.","stat":"resolve"},
-    {"id":"sway","name":"Sway","description":"Persuade, charm or deceive someone with words.","stat":"resolve"}
+    {
+      "id": "hunt", "name": "Hunt", "stat": "hunt",
+      "description": "Track a target, take aim from a distance, or gather information on someone's whereabouts.",
+      "outcomes": {
+        "critical": "You strike true or pinpoint your quarry cleanly with extra effect.",
+        "full": "You land the shot or follow the trail cleanly.",
+        "partial": "You hit or find your mark, but a complication or cost ensues.",
+        "bad": "The quarry slips away or turns the ambush on you."
+      }
+    },
+    {
+      "id": "study", "name": "Study", "stat": "study",
+      "description": "Scrutinize details, research a topic, or examine a person or document closely.",
+      "outcomes": {
+        "critical": "You uncover the hidden truth plus a useful edge.",
+        "full": "You read the clue or pattern clearly.",
+        "partial": "You learn what you needed, at a cost in time, risk or exposure.",
+        "bad": "You misread the signs or alert someone to your snooping."
+      }
+    },
+    {
+      "id": "survey", "name": "Survey", "stat": "survey",
+      "description": "Observe a location or situation to spot threats, opportunities and exits.",
+      "outcomes": {
+        "critical": "You spot every angle, guard and hidden bolt-hole.",
+        "full": "You read the layout and spot the key danger or opening.",
+        "partial": "You notice what matters, though something shifts or spots you back.",
+        "bad": "You walk right into a blind spot or danger."
+      }
+    },
+    {
+      "id": "tinker", "name": "Tinker", "stat": "tinker",
+      "description": "Build, repair, disable or modify a device, lock or mechanism.",
+      "outcomes": {
+        "critical": "The mechanism yields swiftly and silently with extra advantage.",
+        "full": "You pick, rig or mend it cleanly.",
+        "partial": "It works, but leaves telltale marks, noise or a ticked clock.",
+        "bad": "A spring snaps, a ward trips or the device jams worse than before."
+      }
+    },
+    {
+      "id": "finesse", "name": "Finesse", "stat": "finesse",
+      "description": "Use deft manual skill or graceful movement, such as picking a pocket or steering a vehicle.",
+      "outcomes": {
+        "critical": "Effortless grace: you pull it off and gain an extra opening.",
+        "full": "Clean, silent and undetected.",
+        "partial": "You snatch or steer cleanly, but draw a sharp glance or minor cost.",
+        "bad": "Your hand slips or someone catches you mid-move."
+      }
+    },
+    {
+      "id": "prowl", "name": "Prowl", "stat": "prowl",
+      "description": "Move unseen, sneak past guards, or climb and leap with stealth.",
+      "outcomes": {
+        "critical": "Like smoke: you cross unseen and leave your crew an open path.",
+        "full": "You slip past unnoticed.",
+        "partial": "You make it across, though a shadow shifts or a floorboard creaks.",
+        "bad": "A lantern beam catches you or you drop into trouble."
+      }
+    },
+    {
+      "id": "skirmish", "name": "Skirmish", "stat": "skirmish",
+      "description": "Fight an opponent in close physical combat.",
+      "outcomes": {
+        "critical": "Overwhelming blow: you drop or disarm your foe with style.",
+        "full": "You win the exchange cleanly.",
+        "partial": "You trade blows—you gain ground, but take harm or lose footing.",
+        "bad": "Your foe gets the upper hand and presses you hard."
+      }
+    },
+    {
+      "id": "wreck", "name": "Wreck", "stat": "wreck",
+      "description": "Destroy, smash or blow something apart with force or sabotage.",
+      "outcomes": {
+        "critical": "Spectacular ruin: it breaks exactly as you want with extra force.",
+        "full": "You smash or sabotage the obstacle cleanly.",
+        "partial": "It gives way with thunderous noise or collateral trouble.",
+        "bad": "The blow rebounds, draws every guard or breaks the wrong thing."
+      }
+    },
+    {
+      "id": "attune", "name": "Attune", "stat": "attune",
+      "description": "Open your mind to the supernatural, sense spirits, or channel arcane energy.",
+      "outcomes": {
+        "critical": "The eerie current answers smoothly and yields deeper insight.",
+        "full": "You bend or read the ghost-echo cleanly.",
+        "partial": "The echo answers, leaving chill, attention or weirdness behind.",
+        "bad": "The spirit surge bites back or draws hungry attention."
+      }
+    },
+    {
+      "id": "command", "name": "Command", "stat": "command",
+      "description": "Compel obedience through force of personality, intimidation or authority.",
+      "outcomes": {
+        "critical": "They obey immediately and back down further than expected.",
+        "full": "Your steel voice carries the moment.",
+        "partial": "They comply for now, grudgingly or with a dangerous counter-demand.",
+        "bad": "They call your bluff or escalate on the spot."
+      }
+    },
+    {
+      "id": "consort", "name": "Consort", "stat": "consort",
+      "description": "Socialize with friends and contacts to gain access, information or favors.",
+      "outcomes": {
+        "critical": "Your contact opens doors and throws in a bonus favour.",
+        "full": "Good rapport earns what you came for.",
+        "partial": "They help, but want a favour, coin or discretion in return.",
+        "bad": "The conversation sours or tips off a rival."
+      }
+    },
+    {
+      "id": "sway", "name": "Sway", "stat": "sway",
+      "description": "Persuade, charm or deceive someone with words.",
+      "outcomes": {
+        "critical": "They buy every word and volunteer help you did not even ask for.",
+        "full": "Your story holds and moves them.",
+        "partial": "They accept it with lingering doubt or a small condition.",
+        "bad": "They see straight through the bluff."
+      }
+    }
+  ],
+  "gm_moves": [
+    {"id": "reduced_effect", "name": "Reduced Effect", "description": "The action works only partway—half the lock turns, or you hold off one guard instead of both."},
+    {"id": "complication", "name": "Complication", "description": "Introduce a fresh obstacle, tick a danger clock, or add noise and heat."},
+    {"id": "lost_opportunity", "name": "Lost Opportunity", "description": "The chance vanishes; a new approach is needed to reach the goal."},
+    {"id": "worse_position", "name": "Worse Position", "description": "Escalate the stakes from risky to desperate—you are cornered, exposed or outmatched."},
+    {"id": "harm", "name": "Inflict Harm", "description": "A blow, trap or ghost-lash lands; deal minor or normal harm."}
+  ],
+  "pregens": [
+    {
+      "id": "cutter", "class_name": "Cutter", "name": "Rork Vance",
+      "stats": {"insight": 1, "prowess": 2, "resolve": 1},
+      "skills": {"skirmish": 2, "command": 2, "wreck": 1, "prowl": 1},
+      "max_hp": 10, "armor": 1, "damage_die": "d6",
+      "gear": ["Heavy cleaver", "Coat of boiled leather", "Crowbar", "Lantern"],
+      "class_moves": [
+        {"name": "Not to Be Trifled With", "description": "Push yourself to perform a feat of physical force or fight a small gang on equal footing."}
+      ],
+      "bonds": ["Wants to settle an old debt with the Canal Wardens."],
+      "look": "Scarred knuckles, iron-grey peacoat and a quiet stare that ends bar arguments."
+    },
+    {
+      "id": "lurk", "class_name": "Lurk", "name": "Vesper Quill",
+      "stats": {"insight": 1, "prowess": 2, "resolve": 1},
+      "skills": {"prowl": 2, "finesse": 2, "tinker": 1, "survey": 1},
+      "max_hp": 9, "armor": 0, "damage_die": "d4",
+      "gear": ["Dark cloak", "Fine lockpicks", "Climbing harness", "Silent boots"],
+      "class_moves": [
+        {"name": "Infiltrator", "description": "Security systems and locked doors never reduce your effect when sneaking in."}
+      ],
+      "bonds": ["Swears she once picked the Harbour Clerk's pocket at a funeral."],
+      "look": "Wiry, soot-smudged and always already standing beside the open window."
+    },
+    {
+      "id": "spider", "class_name": "Spider", "name": "Maren Cross",
+      "stats": {"insight": 1, "prowess": 1, "resolve": 2},
+      "skills": {"consort": 2, "sway": 2, "study": 1, "survey": 1},
+      "max_hp": 9, "armor": 0, "damage_die": "d4",
+      "gear": ["Forged seal-ring", "Fine coat", "Concealed cane-blade", "Ledger notebook"],
+      "class_moves": [
+        {"name": "Foresight", "description": "Once per score, help an ally without spending extra risk because you planned for this snag."}
+      ],
+      "bonds": ["Knows three clerks at the Customs Wharf by their gambling debts."],
+      "look": "Neat cufflinks, ink-stained thumb and an unhurried smile for bribed watchmen."
+    },
+    {
+      "id": "whisper", "class_name": "Whisper", "name": "Nyx Calder",
+      "stats": {"insight": 2, "prowess": 0, "resolve": 2},
+      "skills": {"attune": 2, "study": 2, "prowl": 1, "command": 1},
+      "max_hp": 9, "armor": 0, "damage_die": "d4",
+      "gear": ["Spirit mask", "Electroplasmic vial", "Silver chalk", "Spiritbane charm"],
+      "class_moves": [
+        {"name": "Compel", "description": "Attune with the ghost-field to command an echo or warded spirit for a few moments."}
+      ],
+      "bonds": ["Hears the canal's drowned barges whispering before fog rolls in."],
+      "look": "Pale eyes, salt-stiffened coat and copper wire woven through her braid."
+    }
   ],
   "ast_nodes": {
     "root": {

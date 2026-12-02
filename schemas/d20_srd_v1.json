@@ -1,51 +1,293 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "d20_srd_v1",
-  "title": "Generic d20 SRD Action AST",
-  "version": "v0.1.0",
-  "license": "OGL-1.0a",
+  "title": "5e System Reference Rules (summarised)",
+  "short_name": "5e SRD",
+  "version": "v0.2.0",
+  "license": "CC-BY-4.0",
+  "attribution": "Rules summarised in original wording from the System Reference Document 5.1 (Wizards of the Coast LLC), used under Creative Commons Attribution 4.0 International (CC-BY-4.0). Not the original text.",
+  "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
+  "resolution": {
+    "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
+    "dice": {"d20": "1d20"},
+    "total": "sum(d20) + modifier",
+    "tiers": [
+      {"id": "critical_success", "when": "max(d20) == 20"},
+      {"id": "success", "when": "max(d20) != 1 and total >= dc"},
+      {"id": "failure", "when": "max(d20) != 1 and total < dc"},
+      {"id": "critical_failure", "when": "true"}
+    ]
+  },
+  "character_rules": {
+    "modifier": "ability modifier + proficiency bonus (when proficient)",
+    "proficiency_bonus": {"1": 2, "2": 2, "3": 2, "4": 2, "5": 3},
+    "rule": "Roll 1d20 plus your modifier and meet or beat the DC or AC to succeed. A natural 20 scores a critical success and a natural 1 scores a critical failure."
+  },
+  "dcs": {
+    "by_level": {"1": 12, "2": 13, "3": 14, "4": 14, "5": 15},
+    "adjustments": {"very_easy": -5, "easy": -2, "hard": 3, "very_hard": 8}
+  },
+  "defenses": {"ac": "value"},
+  "encounter_rules": {
+    "initiative": {"stat": "DEX"},
+    "actions_per_turn": 1,
+    "zero_hp": {"condition": "dying", "base": 2},
+    "recovery": {
+      "move": "death_save", "input": "dying", "dead_at": 5,
+      "change": {"critical_success": -2, "success": -1, "failure": 1, "critical_failure": 2}
+    },
+    "foe_turn": ["attack"]
+  },
+  "stats": {
+    "attack": "attacking with a weapon or unarmed strike",
+    "spell": "making a spell attack or casting an offensive spell",
+    "athletics": "climbing, jumping, swimming, grappling or shoving",
+    "acrobatics": "keeping your balance or tumbling past obstacles",
+    "sleight_of_hand": "picking pockets, concealing objects or deft fingerwork",
+    "stealth": "hiding or moving silently",
+    "arcana": "recalling lore about spells, magic items and planes",
+    "history": "remembering historical events, kingdoms and legends",
+    "investigation": "searching for clues and deducing how things work",
+    "nature": "recalling lore about terrain, plants, beasts and weather",
+    "religion": "recalling lore about deities, rites and the undead",
+    "animal_handling": "calming or guiding beasts and mounts",
+    "insight": "reading intentions and spotting lies",
+    "medicine": "stabilising the dying and diagnosing illness",
+    "perception": "spotting, hearing or noticing hidden threats",
+    "survival": "tracking, foraging and navigating the wild",
+    "deception": "lying, bluffing or wearing a disguise",
+    "intimidation": "coercing others through threats or presence",
+    "performance": "entertaining an audience with music, story or acting",
+    "persuasion": "convincing others with tact, grace or honesty",
+    "STR": "raw physical power and lifting",
+    "DEX": "agility, reflexes and initiative",
+    "CON": "stamina and resisting poison or fatigue",
+    "INT": "reasoning, memory and study",
+    "WIS": "awareness, willpower and intuition",
+    "CHA": "force of personality and presence"
+  },
+  "skills": {
+    "athletics": "STR", "acrobatics": "DEX", "sleight_of_hand": "DEX", "stealth": "DEX",
+    "arcana": "INT", "history": "INT", "investigation": "INT", "nature": "INT", "religion": "INT",
+    "animal_handling": "WIS", "insight": "WIS", "medicine": "WIS", "perception": "WIS", "survival": "WIS",
+    "deception": "CHA", "intimidation": "CHA", "performance": "CHA", "persuasion": "CHA"
+  },
   "moves": [
-    {"id":"attack","name":"Attack","description":"Make a melee or ranged attack against a target."},
-    {"id":"cast_a_spell","name":"Cast a Spell","description":"Cast a spell, using its casting time and components."},
-    {"id":"dash","name":"Dash","description":"Gain extra movement equal to your speed for the turn."},
-    {"id":"disengage","name":"Disengage","description":"Move away without provoking opportunity attacks for the rest of the turn."},
-    {"id":"dodge","name":"Dodge","description":"Focus on avoiding attacks so attackers have disadvantage against you."},
-    {"id":"help","name":"Help","description":"Give an ally advantage on an ability check or on an attack against a nearby creature."},
-    {"id":"hide","name":"Hide","description":"Attempt to conceal yourself with a Dexterity (Stealth) check.","stat":"dex"},
-    {"id":"ready","name":"Ready","description":"Prepare an action to take as a reaction when a trigger you choose occurs."},
-    {"id":"search","name":"Search","description":"Devote your attention to finding something, often with a Perception or Investigation check.","stat":"wis"},
-    {"id":"use_an_object","name":"Use an Object","description":"Interact with an object that needs your action, such as drinking a potion."},
-    {"id":"ability_check","name":"Ability Check","description":"Attempt a task that is not covered by another action, rolling against a DC."}
-  ],
-  "ast_nodes": {
-    "root": {
-      "type": "binary_op",
-      "operator": "ADD",
-      "left": {
-        "type": "d20_roll",
-        "mode_eval": {
-          "NORMAL": "1d20",
-          "ADVANTAGE": "2d20_KEEP_HIGHEST",
-          "DISADVANTAGE": "2d20_KEEP_LOWEST"
-        }
-      },
-      "right": {
-        "type": "sum",
-        "terms": ["ability_modifier", "proficiency_bonus", "situational_modifier"]
+    {
+      "id": "attack", "name": "Attack", "attack": true, "against": "ac", "stat": "attack", "actions": 1,
+      "effects": {"critical_success": {"damage": "weapon", "multiplier": 2}, "success": {"damage": "weapon"}},
+      "description": "Make a melee or ranged weapon attack against a target's AC.",
+      "outcomes": {
+        "critical_success": "Critical hit: your strike lands cleanly and deals double weapon damage.",
+        "success": "A hit: deal your weapon damage.",
+        "failure": "Your attack misses.",
+        "critical_failure": "A clean miss; your guard opens slightly."
       }
     },
-    "evaluation": {
-      "type": "check_against_dc",
-      "critical_check": {
-        "natural_20": "AUTOMATIC_CRITICAL_SUCCESS",
-        "natural_1": "AUTOMATIC_CRITICAL_FAILURE"
-      },
-      "standard_check": {
-        "operator": "GTE",
-        "target": "target_dc",
-        "success": "SUCCESS",
-        "failure": "FAILURE"
+    {
+      "id": "cast_a_spell", "name": "Cast a Spell", "against": "dc", "stat": "spell", "actions": 1,
+      "description": "Cast a prepared cantrip or levelled spell at a foe, ally or obstacle.",
+      "outcomes": {
+        "critical_success": "The spell lands at full power with maximum precision.",
+        "success": "The spell takes effect as described.",
+        "failure": "The target resists or the spell goes wide.",
+        "critical_failure": "The casting falters harmlessly and draws attention."
+      }
+    },
+    {
+      "id": "dash", "name": "Dash", "roll": false, "stat": "none", "actions": 1,
+      "description": "Gain extra movement equal to your speed for this turn.",
+      "outcomes": {
+        "critical_success": "You sprint across the ground.",
+        "success": "You sprint across the ground.",
+        "failure": "You sprint across the ground.",
+        "critical_failure": "You sprint across the ground."
+      }
+    },
+    {
+      "id": "disengage", "name": "Disengage", "roll": false, "stat": "none", "actions": 1,
+      "description": "Move away carefully without provoking opportunity attacks for the rest of your turn.",
+      "outcomes": {
+        "critical_success": "You slip clear without leaving an opening.",
+        "success": "You slip clear without leaving an opening.",
+        "failure": "You slip clear without leaving an opening.",
+        "critical_failure": "You slip clear without leaving an opening."
+      }
+    },
+    {
+      "id": "dodge", "name": "Dodge", "roll": false, "stat": "none", "actions": 1,
+      "description": "Focus entirely on avoiding incoming blows until the start of your next turn.",
+      "outcomes": {
+        "critical_success": "You keep your guard raised and ready to weave.",
+        "success": "You keep your guard raised and ready to weave.",
+        "failure": "You keep your guard raised and ready to weave.",
+        "critical_failure": "You keep your guard raised and ready to weave."
+      }
+    },
+    {
+      "id": "help", "name": "Help", "roll": false, "stat": "none", "actions": 1,
+      "description": "Aid an ally's next task or distract a nearby foe so their next strike has an edge.",
+      "outcomes": {
+        "critical_success": "Your ally gains an opening on their next attempt.",
+        "success": "Your ally gains an opening on their next attempt.",
+        "failure": "Your ally gains an opening on their next attempt.",
+        "critical_failure": "Your ally gains an opening on their next attempt."
+      }
+    },
+    {
+      "id": "hide", "name": "Hide", "against": "dc", "stat": "stealth", "actions": 1,
+      "description": "Slip out of sight and hush your steps with a Stealth check.",
+      "outcomes": {
+        "critical_success": "You vanish completely from notice.",
+        "success": "You remain unseen and unheard for now.",
+        "failure": "A loose stone or shadow gives your position away.",
+        "critical_failure": "You step straight into plain sight."
+      }
+    },
+    {
+      "id": "ready", "name": "Ready", "roll": false, "stat": "none", "actions": 1,
+      "description": "Hold an action until a specific trigger occurs before your next turn.",
+      "outcomes": {
+        "critical_success": "You coil and wait for your chosen trigger.",
+        "success": "You coil and wait for your chosen trigger.",
+        "failure": "You coil and wait for your chosen trigger.",
+        "critical_failure": "You coil and wait for your chosen trigger."
+      }
+    },
+    {
+      "id": "search", "name": "Search", "against": "dc", "stat": "varies", "stats": ["perception", "investigation"], "actions": 1,
+      "description": "Scan a room or examine clues with Perception or Investigation.",
+      "outcomes": {
+        "critical_success": "You spot the detail immediately and grasp what it means.",
+        "success": "You find what is hidden or out of place.",
+        "failure": "Nothing obvious turns up yet.",
+        "critical_failure": "You overlook a telltale sign or stir up dust."
+      }
+    },
+    {
+      "id": "use_an_object", "name": "Use an Object", "roll": false, "stat": "none", "actions": 1,
+      "description": "Interact with an item, pull a lever, drink a potion or open a chest.",
+      "outcomes": {
+        "critical_success": "You put the item to use cleanly.",
+        "success": "You put the item to use cleanly.",
+        "failure": "You put the item to use cleanly.",
+        "critical_failure": "You put the item to use cleanly."
+      }
+    },
+    {
+      "id": "ability_check", "name": "Ability Check", "against": "dc", "stat": "varies", "actions": 1,
+      "description": "Attempt any skilled or physical feat—persuading, climbing, picking a lock, recalling lore or treating wounds.",
+      "outcomes": {
+        "critical_success": "You pull it off with room to spare.",
+        "success": "You succeed as intended.",
+        "failure": "You fall short of the mark.",
+        "critical_failure": "The attempt goes awry and costs time or footing."
+      }
+    },
+    {
+      "id": "saving_throw", "name": "Saving Throw", "against": "dc", "stat": "varies", "stats": ["STR", "DEX", "CON", "INT", "WIS", "CHA"], "actions": 0,
+      "description": "Resist a trap, poison, spell or sudden hazard with the matching ability score.",
+      "outcomes": {
+        "critical_success": "You avoid the hazard entirely.",
+        "success": "You shrug off the worst of the effect.",
+        "failure": "The hazard catches you full on.",
+        "critical_failure": "You take the brunt of the effect."
+      }
+    },
+    {
+      "id": "death_save", "name": "Death Saving Throw", "stat": "none", "trigger_only": true, "dc_formula": "10", "actions": 0,
+      "description": "Automatic check at the start of a dying character's turn against DC 10.",
+      "outcomes": {
+        "critical_success": "Natural 20: you rally and stabilise at once.",
+        "success": "You hold onto life and move closer to stabilising.",
+        "failure": "Your breath grows shallow; one failure nearer to death.",
+        "critical_failure": "Natural 1: a terrible turn for the worse (two failures)."
       }
     }
-  }
+  ],
+  "gm_moves": [
+    {"id": "telegraph_danger", "name": "Telegraph Danger", "description": "Hint at a nearby trap, ambush or patrol before it strikes."},
+    {"id": "press_the_attack", "name": "Press the Attack", "description": "Foes advance, flank or try to cut off a retreat."},
+    {"id": "spend_time", "name": "Tick the Clock", "description": "Torches gutter, footsteps echo closer or the air grows colder."}
+  ],
+  "pregens": [
+    {
+      "id": "fighter", "class_name": "Fighter", "name": "Garrick Vance", "level": 1,
+      "ancestry": "Human", "background": "Soldier",
+      "stats": {"STR": 3, "DEX": 1, "CON": 2, "INT": 0, "WIS": 1, "CHA": 0},
+      "max_hp": 12, "ac": 18, "speed": 30, "perception": 3,
+      "saves": {"STR": 5, "CON": 4},
+      "skills": {"athletics": 5, "intimidation": 2, "perception": 3, "survival": 3},
+      "strikes": [
+        {"name": "Longsword", "attack": 5, "damage": "1d8+3 slashing"},
+        {"name": "Javelin", "attack": 5, "damage": "1d6+3 piercing"}
+      ],
+      "feats": [
+        {"name": "Defense Fighting Style", "description": "+1 AC while wearing armour (already counted in AC 18)."},
+        {"name": "Second Wind", "description": "Bonus action once per rest: regain 1d10+1 HP."}
+      ],
+      "gear": ["Chain mail", "Shield", "Longsword", "3 javelins", "Dungeoneer's pack", "Rope and torches"],
+      "look": "Broad-shouldered in battered mail, a notched shield slung at his back and an easy soldier's grin."
+    },
+    {
+      "id": "rogue", "class_name": "Rogue", "name": "Lyra Finch", "level": 1,
+      "ancestry": "Halfling", "background": "Urchin",
+      "stats": {"STR": -1, "DEX": 3, "CON": 1, "INT": 2, "WIS": 1, "CHA": 1},
+      "max_hp": 9, "ac": 14, "speed": 25, "perception": 3,
+      "saves": {"DEX": 5, "INT": 4},
+      "skills": {"acrobatics": 5, "deception": 3, "investigation": 4, "perception": 3, "sleight_of_hand": 7, "stealth": 7},
+      "strikes": [
+        {"name": "Rapier", "attack": 5, "damage": "1d8+3 piercing"},
+        {"name": "Shortbow", "attack": 5, "damage": "1d6+3 piercing"}
+      ],
+      "feats": [
+        {"name": "Sneak Attack", "description": "Once per turn deal an extra 1d6 damage when you have advantage or an ally stands beside the foe."},
+        {"name": "Thieves' Cant", "description": "Leave and read hidden underworld signs."}
+      ],
+      "gear": ["Leather armour", "Rapier", "Shortbow and 20 arrows", "Thieves' tools", "Crowbar", "Hooded lantern"],
+      "look": "Quick-eyed in a soot-grey cloak, keys and picks tucked cleanly into her sleeve."
+    },
+    {
+      "id": "cleric", "class_name": "Cleric", "name": "Sera Thornwell", "level": 1,
+      "ancestry": "Dwarf", "background": "Acolyte",
+      "stats": {"STR": 2, "DEX": 0, "CON": 2, "INT": 0, "WIS": 3, "CHA": 1},
+      "max_hp": 11, "ac": 18, "speed": 25, "perception": 3,
+      "saves": {"WIS": 5, "CHA": 3},
+      "skills": {"insight": 5, "medicine": 5, "persuasion": 3, "religion": 2},
+      "strikes": [
+        {"name": "Warhammer", "attack": 4, "damage": "1d8+2 bludgeoning"}
+      ],
+      "spells": {
+        "attack": 5, "dc": 13,
+        "cantrips": ["Sacred Flame (1d8 radiant, Dex save)", "Guidance (+1d4 to an ability check)", "Spare the Dying (stabilise a 0 HP creature)"],
+        "level_1": ["Bless", "Cure Wounds (1d8+3)", "Healing Word (1d4+3 bonus action)"]
+      },
+      "feats": [
+        {"name": "Disciple of Life", "description": "Your 1st-level healing spells restore an extra 3 HP."}
+      ],
+      "gear": ["Scale mail", "Shield", "Warhammer", "Silver sun-wheel symbol", "Healer's kit", "2 oil flasks"],
+      "look": "Steady as stone, braided copper hair bound with iron rings and a warm lantern hung at her belt."
+    },
+    {
+      "id": "wizard", "class_name": "Wizard", "name": "Orin Vex", "level": 1,
+      "ancestry": "Elf", "background": "Sage",
+      "stats": {"STR": -1, "DEX": 2, "CON": 1, "INT": 3, "WIS": 1, "CHA": 0},
+      "max_hp": 7, "ac": 12, "speed": 30, "perception": 3,
+      "saves": {"INT": 5, "WIS": 3},
+      "skills": {"arcana": 5, "history": 5, "investigation": 5, "perception": 3},
+      "strikes": [
+        {"name": "Quarterstaff", "attack": 1, "damage": "1d6-1 bludgeoning"}
+      ],
+      "spells": {
+        "attack": 5, "dc": 13,
+        "cantrips": ["Fire Bolt (1d10 fire, spell attack)", "Mage Hand", "Prestidigitation"],
+        "level_1": ["Magic Missile (3 darts of 1d4+1 force)", "Mage Armor (AC 15)", "Sleep"]
+      },
+      "feats": [
+        {"name": "Arcane Recovery", "description": "Once per day during a short rest recover one 1st-level spell slot."}
+      ],
+      "gear": ["Quarterstaff", "Spellbook", "Component pouch", "Scholar's pack", "Chalk and ink"],
+      "look": "Lean and watchful in a travel-worn indigo coat, ink on his knuckles and a brass astrolabe at his hip."
+    }
+  ]
 }
