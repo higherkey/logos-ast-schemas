@@ -2,10 +2,25 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "dungeon_world_v1",
   "title": "Dungeon World Moves (summarised)",
+  "short_name": "Dungeon World",
   "version": "v0.1.0",
   "license": "CC-BY-3.0",
   "attribution": "Dungeon World by Sage LaTorra and Adam Koebel, CC BY 3.0. Summarised and reworded by Project Logos; not the original text.",
   "function_contract": "pbta_eval(roll_total: int)",
+  "resolution": {
+    "inputs": {"modifier": {"min": -3, "max": 3}},
+    "dice": {"roll": "2d6"},
+    "total": "sum(roll) + modifier",
+    "tiers": [
+      {"id": "strong", "when": "total >= 10"},
+      {"id": "weak", "when": "total >= 7", "gm": {"style": "soft", "fallback": "offer_cost"}},
+      {"id": "miss", "when": "true", "gm": {"style": "hard", "fallback": "deal_damage"}}
+    ]
+  },
+  "stats": {
+    "STR": "powering through", "DEX": "acting fast or nimbly", "CON": "enduring",
+    "INT": "quick thinking", "WIS": "keeping your wits", "CHA": "charm or bluff"
+  },
   "moves": [
     {
       "id": "hack_and_slash", "name": "Hack and Slash", "stat": "STR",
@@ -80,7 +95,7 @@
       }
     },
     {
-      "id": "last_breath", "name": "Last Breath", "stat": "none",
+      "id": "last_breath", "name": "Last Breath", "stat": "none", "trigger_only": true,
       "description": "When a character drops to zero HP, they glimpse death and roll to see what happens next. No stat applies.",
       "outcomes": {
         "strong": "You cheat death and stabilise at 1 HP.",

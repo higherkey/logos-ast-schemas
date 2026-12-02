@@ -1,0 +1,206 @@
+{
+  "id": "saltmarrow-bell",
+  "title": "The Saltmarrow Bell",
+  "system_id": "pf2e_v1",
+  "license": "CC-BY-4.0",
+  "party": {"level": 1, "size": 4, "length": "3-4 hours, in three acts"},
+  "player_intro": {
+    "tagline": "A drowned bell is ringing under the bay, and every night the tide comes higher.",
+    "premise": "You are adventurers resting in Saltmarrow, a fishing town of tarred boats and crooked piers. Forty years ago a storm sank the Chapel of the Ninefold Tide into the bay. For three nights now its bell has rung at low water, deep and slow, and each night the tide has climbed higher and stayed longer. Tomorrow at dawn comes the spring tide, the highest of the year. Harbourmaster Ysolde Brack is offering 40 gold pieces to whoever goes out along the causeway at low tide tonight and stops that bell.",
+    "whats_at_stake": [
+      "If the water rises again at the spring tide, it will swallow the lower town: the net-sheds, the smokehouses and the homes of half the fishing families.",
+      "Mira Vane, the old bell-ringer's granddaughter, rowed out to the chapel last night and has not come back."
+    ],
+    "how_to_play": [
+      "Describe what your character does in plain words. Logos picks the right action, rolls a d20 plus your bonus, and compares it with the DC.",
+      "Every roll has four results: critical success (beat the DC by 10), success, failure, and critical failure (miss by 10). A natural 20 or a natural 1 moves the result one step.",
+      "In a fight everyone takes turns in initiative order. On your turn you have three actions (Strike, Stride, Cast a Spell, and so on) and one reaction. Your second attack in a turn takes -5.",
+      "You start with 1 Hero Point. Spend it to reroll a check, or spend all of them to cheat death when you are dying."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "saltmarrow_docks",
+    "title": "Low Water at Saltmarrow",
+    "summary": "Dusk on the harbour wall. The bay is draining fast, uncovering the long stone causeway that leads out to Gullrock and the drowned chapel beyond. Harbourmaster Ysolde Brack counts out a purse of gold while lanterns are lit along the piers. Old Teodor Vane sits on an upturned crate, staring at the water. Far out, under the waves, a bell tolls once.",
+    "entity_ids": ["ysolde_brack", "teodor_vane", "rising_tide"]
+  },
+  "locations": [
+    {
+      "id": "saltmarrow_docks",
+      "name": "Saltmarrow Docks",
+      "description": "Tarred piers, stacked lobster pots and a harbour wall streaked with weed far higher than it should be. Fishing families are carrying furniture uphill. The causeway to Gullrock starts at the end of the long pier and is only above water for about four hours around low tide."
+    },
+    {
+      "id": "gullrock_causeway",
+      "name": "Gullrock Causeway",
+      "description": "Half a mile of slick, weed-covered stones running out to a rocky islet crowded with gulls. Tide pools steam faintly in the cold. Brine scuttlers, crabs the size of dogs, have come up out of the deep water and are stripping the rocks bare. At the far end, steps lead down into the bay to the chapel's broken roof."
+    },
+    {
+      "id": "drowned_nave",
+      "name": "The Drowned Nave",
+      "description": "The chapel's main hall, tilted and half full of black water. Barnacled pews, a fallen rose window and nine stone niches, each holding a statue of a sea-saint with its face worn smooth. A sluice gate in the floor groans as the tide pulls at it. Pale figures in rotted choir robes stand waist-deep in the water, swaying, mouths moving without a sound."
+    },
+    {
+      "id": "bell_chamber",
+      "name": "The Bell Chamber",
+      "description": "A dry pocket of air at the top of the sunken tower, reached by a spiral stair slick with weed. The great bronze bell hangs from a cracked beam, green with age and humming faintly. A coral-crusted figure in ancient armour stands before it with a halberd, unmoving. Mira Vane huddles in an alcove behind it, shivering, with a lantern that is nearly out."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "ysolde_brack",
+      "name": "Harbourmaster Ysolde Brack",
+      "description": "Lean, weathered and practical, in an oilskin coat with a brass spyglass at her belt. Kind to the fishing families and impatient with everyone else. She speaks of the bell as a nuisance to be broken or silenced.",
+      "wants": "The bell silenced and the town saved before dawn. She does not believe the old stories, and she quietly blames the chapel for her father's death in the storm forty years ago."
+    },
+    {
+      "id": "teodor_vane",
+      "name": "Teodor Vane",
+      "description": "The chapel's last bell-ringer, now very old, with hands like knotted rope and a voice worn to a whisper. Everyone in town thinks his mind wanders. He hums the same tune over and over.",
+      "wants": "His granddaughter Mira brought home safe. He also wants someone to finally believe him: the bell is not causing the tide, it is calling for the hymn that keeps something asleep."
+    },
+    {
+      "id": "mira_vane",
+      "name": "Mira Vane",
+      "description": "Sixteen, stubborn and soaked through, with her grandfather's tune in her head. She rowed out last night to sing the hymn herself, only knew half of it, and was cornered in the bell chamber by the warden and the drowned choir.",
+      "wants": "To get out alive, and to prove her grandfather right. She knows the first verse of the Tide-Hymn by heart and can teach it to anyone in a minute."
+    },
+    {
+      "id": "bell_warden",
+      "name": "The Bell-Warden",
+      "description": "A guardian made of bronze and coral by the chapel's builders, armoured like a knight of the old sea-saints. It does not speak, but it bows its head whenever the Tide-Hymn is sung.",
+      "wants": "To keep the bell safe and see the hymn sung. It attacks anyone who tries to silence, break or steal the bell, and stands aside for those who try to sing."
+    }
+  ],
+  "threats": [
+    {
+      "id": "rising_tide",
+      "text": "The Rising Tide: each night the bell goes unanswered, the tide rises higher. At tomorrow's dawn spring tide it will flood the lower town unless the Tide-Hymn is sung."
+    },
+    {
+      "id": "tidemaw",
+      "text": "The Tidemaw Stirring: something vast sleeps in the trench beyond the bay. The bell rings to wake the singers who once kept it asleep. If the bell is silenced or broken, the Tidemaw wakes fully at dawn."
+    },
+    {
+      "id": "drowned_choir",
+      "text": "The Drowned Choir: the chapel's choir, who died in the storm, are trying to sing their hymn but have no voices left. They mob anyone who comes near the bell and do not finish the song."
+    }
+  ],
+  "creatures": [
+    {
+      "id": "brine_scuttler", "name": "Brine Scuttler", "level": -1, "traits": ["animal", "amphibious", "small"],
+      "perception": 6, "senses": ["low-light vision"],
+      "ac": 15, "saves": {"fortitude": 6, "reflex": 7, "will": 3}, "hp": 9,
+      "speed": "20 feet, swim 20 feet",
+      "skills": {"athletics": 5, "stealth": 6},
+      "strikes": [{"name": "Claw", "attack": 7, "damage": "1d6+1 slashing", "traits": ["agile"]}],
+      "abilities": [
+        {"name": "Pinch", "actions": "free", "description": "Trigger: the scuttler critically hits with its claw. The target is grabbed until the end of the scuttler's next turn (Escape DC 15)."},
+        {"name": "Shell Tuck", "actions": "reaction", "description": "Trigger: the scuttler is hit by a Strike. It gains resistance 3 to that damage, then is off-guard until its next turn."}
+      ],
+      "description": "A dog-sized crab with a shell crusted in barnacles. Hungry and stupid, it flees once badly hurt."
+    },
+    {
+      "id": "drowned_chorister", "name": "Drowned Chorister", "level": 0, "traits": ["undead", "mindless", "medium"],
+      "perception": 6, "senses": ["darkvision"],
+      "ac": 15, "saves": {"fortitude": 7, "reflex": 4, "will": 6}, "hp": 18,
+      "immunities": ["death effects", "disease", "poison", "unconscious"], "weaknesses": {"vitality": 3},
+      "speed": "20 feet, swim 20 feet",
+      "strikes": [{"name": "Grasping hands", "attack": 8, "damage": "1d6+3 bludgeoning", "traits": []}],
+      "abilities": [
+        {"name": "Void Healing", "actions": "passive", "description": "Void effects heal it and vitality effects such as Heal harm it."},
+        {"name": "Silent Dirge", "actions": 2, "description": "The chorister mouths its hymn. Each living creature within 15 feet makes a DC 16 Will save. Success: unaffected. Failure: frightened 1. Critical failure: frightened 2. A creature that succeeds is immune for an hour."},
+        {"name": "Drag Under", "actions": 1, "description": "The chorister Strikes a creature standing in water. On a hit the target is also grabbed and pulled under; it cannot breathe until it Escapes (DC 16)."}
+      ],
+      "description": "A pale, bloated figure in a rotted blue choir robe, its mouth moving soundlessly. If someone sings the Tide-Hymn's first verse correctly in its presence, it stops and listens for one round."
+    },
+    {
+      "id": "bell_warden", "name": "The Bell-Warden", "level": 3, "traits": ["construct", "mindless", "medium"],
+      "perception": 10, "senses": ["darkvision"],
+      "ac": 19, "saves": {"fortitude": 12, "reflex": 7, "will": 9}, "hp": 50, "hardness": 3,
+      "immunities": ["bleed", "death effects", "disease", "doomed", "drained", "fatigued", "mental", "poison", "unconscious"],
+      "speed": "20 feet",
+      "strikes": [{"name": "Coral halberd", "attack": 12, "damage": "1d10+6 piercing", "traits": ["reach 10 feet"]}],
+      "abilities": [
+        {"name": "Reactive Strike", "actions": "reaction", "description": "Trigger: a creature in its reach makes a move or manipulate action. It Strikes that creature."},
+        {"name": "Tolling Blow", "actions": 2, "description": "It Strikes with its halberd. On a hit the bell rings in sympathy: the target makes a DC 19 Fortitude save. Failure: stunned 1. Critical failure: stunned 2 and deafened for 1 minute."},
+        {"name": "Sworn to the Hymn", "actions": "passive", "description": "It will not attack a creature that sang a verse of the Tide-Hymn this round or the previous round, unless that creature attacks it or the bell."}
+      ],
+      "description": "A coral-crusted figure in ancient armour. It guards the bell, not the chapel: talk to it, sing to it, and it may never fight at all."
+    }
+  ],
+  "hazards": [
+    {
+      "id": "undertow_sluice", "name": "Undertow Sluice", "level": 1, "complexity": "simple", "traits": ["environmental", "water"],
+      "stealth": "DC 17 (trained) to notice the pull in the water",
+      "description": "A broken sluice gate in the nave floor. As the tide turns, the water drains through it with terrible force.",
+      "disable": "Athletics DC 17 to wedge the gate shut with a pew, or Thievery DC 19 to jam its winch.",
+      "trigger": "A creature enters the deep water in the middle of the nave.",
+      "effect": "The creature is dragged toward the gate. It makes a DC 17 Reflex save. Success: it keeps its footing. Failure: it is pulled 10 feet and takes 1d8+4 bludgeoning damage. Critical failure: as failure, and it is pinned against the grate until it Escapes (DC 17)."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "causeway_scuttlers", "name": "Scuttlers on the Causeway", "location_id": "gullrock_causeway",
+      "threat": "low", "xp": 60, "creatures": [{"creature_id": "brine_scuttler", "count": 3}],
+      "setup": "Three scuttlers pick through the tide pools along the narrowest stretch of the causeway. The stones count as uneven ground (Acrobatics DC 13 to Balance at full speed).",
+      "tactics": "They rush the closest character and try to pinch. Each one flees into the sea when reduced below 4 HP.",
+      "avoid": "A clever party can lure them off with bait from the docks (Survival or Nature DC 15) or sneak past (Stealth against their Perception DC 16)."
+    },
+    {
+      "id": "nave_choir", "name": "The Drowned Choir", "location_id": "drowned_nave",
+      "threat": "low", "xp": 68, "creatures": [{"creature_id": "drowned_chorister", "count": 2}], "hazards": ["undertow_sluice"],
+      "setup": "Two choristers stand in the flooded nave between the door and the tower stair. The middle of the nave is deep water (Swim DC 12) where the undertow pulls.",
+      "tactics": "They open with Silent Dirge, then shamble forward and try to Drag Under anyone in the water. They do not pursue up the stair.",
+      "avoid": "Singing the first verse correctly (Performance or Religion DC 15, once Mira or Teodor has taught it) makes them stop and listen for one round each time."
+    },
+    {
+      "id": "warden_standoff", "name": "The Bell-Warden", "location_id": "bell_chamber",
+      "threat": "moderate", "xp": 80, "creatures": [{"creature_id": "bell_warden", "count": 1}],
+      "setup": "The warden stands between the stair and the bell, with Mira behind it. It does not move until someone touches the bell, attacks it, or tries to reach Mira by force.",
+      "tactics": "It holds its ground, uses Tolling Blow on whoever threatens the bell and Reactive Strike on anyone darting past. At 10 HP or less it kneels and stops fighting if anyone is singing.",
+      "avoid": "This encounter should usually end in the Tide-Hymn rather than a fight. Characters who sing are not attacked."
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "tide_hymn", "name": "Singing the Tide-Hymn", "type": "victory_points",
+      "location_id": "bell_chamber",
+      "goal": "Earn 6 Victory Points before the dawn clock runs out (6 rounds once the singing starts, or less if a fight drags on first). Each round, each character acts once.",
+      "checks": [
+        {"skill": "performance", "dc": 17, "description": "Sing a verse of the hymn in time with the bell."},
+        {"skill": "religion", "dc": 17, "description": "Recall the right words and the order of the nine saints."},
+        {"skill": "athletics", "dc": 15, "description": "Swing the great bell's clapper on the beat (two characters can share this)."},
+        {"skill": "diplomacy", "dc": 15, "description": "Steady Mira so she can lead the singing; her verse counts for 1 extra point on a success."},
+        {"skill": "occultism", "dc": 18, "description": "Feel where the sleeper below is stirring and change the rhythm to match."}
+      ],
+      "results": {
+        "critical_success": "2 Victory Points.",
+        "success": "1 Victory Point.",
+        "failure": "No progress.",
+        "critical_failure": "Lose 1 Victory Point, and the Tidemaw thrashes: everyone in the chamber makes a DC 16 Reflex save or takes 1d6 bludgeoning damage from falling stone."
+      },
+      "outcomes": {
+        "6_or_more": "The hymn is complete. The bell rings true, the tide stops rising, the Tidemaw sinks back to sleep, and the drowned choir lies down at last.",
+        "3_to_5": "The tide stops, but the Tidemaw is only half asleep. Someone must come back and sing each year; Teodor asks the party to teach the town.",
+        "0_to_2": "The dawn tide floods the lower town and the Tidemaw's great eye opens in the trench. The party escapes, but Saltmarrow is in danger."
+      }
+    }
+  ],
+  "treasure": [
+    "Ysolde's purse: 40 gp (she pays half again if Mira comes home).",
+    "The warden's coral-set signet ring: a minor talisman worth 15 gp that lets the wearer breathe water for 1 minute once per day.",
+    "In the choir loft: 3 minor healing potions in a sealed box and a silver hymnal worth 10 gp."
+  ],
+  "gm_notes": [
+    "Length and shape: for four level-1 characters, plan 3-4 hours in three acts. Act 1 is the docks and the causeway (scuttlers). Act 2 is the drowned nave (choir and undertow). Act 3 is the bell chamber, the warden and the hymn. If time is short, skip the scuttlers.",
+    "The clock: low tide lasts about four hours of game time. Let the water creep up through Act 2. If the party dawdles, the causeway floods behind them and they must Swim back (DC 12).",
+    "The twist, which Teodor tells anyone patient enough (Make an Impression or Request DC 15), and which Recall Knowledge (Religion or Occultism DC 16) or the carvings in the nave can also reveal: the bell does not raise the tide. Each spring tide the chapel's choir sang the Tide-Hymn to keep the Tidemaw asleep. The storm drowned the choir and nobody sang for forty years. Now the Tidemaw is waking, and the bell rings by itself to call for singers.",
+    "Ysolde's position: she wants the bell broken, and she has a keg of blasting powder at the harbour office she will offer the party. Breaking the bell (Hardness 8, 40 HP) silences it, but the Tidemaw wakes at dawn. Let the players make this choice with their eyes open; do not punish them for trusting the person who hired them before they learn the truth.",
+    "The hymn: Teodor knows all of it but cannot sing above a whisper. Mira knows the first verse. A character who spends 10 minutes with Teodor before leaving gets +1 to every check in the Tide-Hymn subsystem. Lyrics are up to the players; reward a good attempt with a Hero Point.",
+    "Running the warden: it is a guardian, not a villain. Characters who explain themselves (Diplomacy DC 20, or DC 15 while singing) get it to step aside. Fighting it is a moderate encounter at level 1 and genuinely dangerous; its Tolling Blow can stun.",
+    "Damage and dying: the party has one cleric with 4 Heal spells and Battle Medicine on the fighter. Remind players about Treat Wounds between acts if they have 10 minutes. Use the dying rules as written; Hero Points exist so a lucky roll does not end someone's night.",
+    "Safety valve: if the party is losing a fight badly, the bell tolls and the drowned creatures freeze for a round to listen. Use it once.",
+    "Tone: salt, lanterns and old promises. Spooky, a little melancholy, with room for warmth between the party and the Vanes. The best ending is a town that learns to sing again."
+  ]
+}
