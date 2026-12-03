@@ -1,0 +1,75 @@
+{
+  "id": "cinder-ledger",
+  "title": "The Cinder Ledger",
+  "system_id": "fitd_v1",
+  "license": "CC-BY-4.0",
+  "player_intro": {
+    "tagline": "Steal the rigged customs ledger from the Red Sluice counting house before the midnight barge sails.",
+    "premise": "Dock-boss Ivo Kestrel has been skimming coal shipments and pinning the shortfall on your crew's friend, tally-clerk Bera Shaw. Tonight her trial warrant is sealed unless the real ledger—locked inside the Red Sluice counting house on Pier Nine—vanishes before the midnight bell.",
+    "whats_at_stake": [
+      "If the ledger sails at midnight, Bera goes to the work-hulks and your crew loses its safest fence on the docks.",
+      "The canal fog is thick tonight, and the counting house keeps a warded spirit-bell on the strongbox."
+    ],
+    "how_to_play": [
+      "Describe your heist move in plain words. Logos picks the matching Action and rolls that many d6s (or 2d6 keep lowest if your rating is 0).",
+      "Two 6s is a Critical. A single 6 is a Full Success. A 4–5 succeeds with a complication, and a 1–3 brings trouble."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "canal_wharf",
+    "title": "Fog on Pier Nine",
+    "summary": "Cold river fog swallows the gaslamps along Pier Nine. Two blue-coated Canal Watchmen share a flask under the awning of the Red Sluice counting house while a coal barge idles at the slipway. Inside the upper office, a green spirit-lamp burns behind shuttered glass.",
+    "entity_ids": ["watch_captain_bram", "canal_patrol"]
+  },
+  "locations": [
+    {
+      "id": "canal_wharf",
+      "name": "Pier Nine Coal Wharf",
+      "description": "Slick timbers stacked with tarred coal sacks, mooring chains and a crane-arm overhanging the black canal. A side alley runs behind the counting house."
+    },
+    {
+      "id": "clerk_office",
+      "name": "The Counting Room",
+      "description": "Ink-stained desks, brass scales and tall ledgers behind heavy shutters. A spiral iron stair climbs to Kestrel's strongbox loft."
+    },
+    {
+      "id": "strongbox_loft",
+      "name": "Kestrel's Strongbox Loft",
+      "description": "A cramped attic above the sluice gate. An iron strongbox sits bolted to the floor, humming faintly with a copper spirit-ward wire."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "watch_captain_bram",
+      "name": "Captain Bram Droll",
+      "description": "Thick-necked watch officer nursing bad knees and a heavy truncheon by the brazier.",
+      "wants": "A quiet shift, a warm nip of gin, and nobody bothering him before midnight."
+    },
+    {
+      "id": "clerk_tomas",
+      "name": "Junior Clerk Tomas",
+      "description": "Ink-fingered apprentice working late upstairs, terrified of Ivo Kestrel.",
+      "wants": "To finish tallying the barge manifest and get home without being blamed for missing pages."
+    },
+    {
+      "id": "bera_shaw",
+      "name": "Bera Shaw",
+      "description": "Your crew's quiet ally, waiting two streets back under an umbrella with a forged clearance stamp.",
+      "wants": "The real Cinder Ledger in hand—or burned to ash—before the midnight bell."
+    }
+  ],
+  "threats": [
+    {
+      "id": "canal_patrol",
+      "text": "The Midnight Barge & Patrol: when the bell strikes twelve, the Watch sweeps Pier Nine and the ledger sails out to sea."
+    },
+    {
+      "id": "spirit_ward",
+      "text": "The Copper Spirit-Ward: tampering carelessly with the strongbox rings an eerie chime that wakes every ghost-hound on the pier."
+    }
+  ],
+  "gm_notes": [
+    "Play free-form with action rolls (critical, full, partial, bad). On a partial or bad outcome, use a GM move to tick the midnight clock, draw guard attention or inflict minor harm.",
+    "Multiple ways in: bribe or sway Captain Droll, climb the crane onto the loft roof (Prowl), disable the copper ward (Tinker or Attune), or convince Tomas to hand over the spare key."
+  ]
+}
