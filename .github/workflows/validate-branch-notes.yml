@@ -1,0 +1,16 @@
+name: Validate Branch Notes
+
+on:
+  pull_request:
+    branches: [beta, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-branch-notes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    uses: higherkey/ai-standards/.github/workflows/validate-branch-notes.yml@v0.6.1
