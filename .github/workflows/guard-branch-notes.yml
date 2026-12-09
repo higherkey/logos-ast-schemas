@@ -1,0 +1,31 @@
+name: Guard Promotions
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guard-promotions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Block Non-Release Artifacts on Main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout merge result
+        uses: actions/checkout@v7
+      - name: Fail if branch notes or temp artifacts exist
+        run: |
+          set -euo pipefail
+          bad=$(git ls-tree -r --name-only HEAD | grep -E '^(docs/branch-notes/|docs/traces/|\.ai-standards-backup/)|(\.ai-standards-new|\.bak)$' | grep -vE '^docs/branch-notes/\.gitkeep$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Non-release artifacts must not reach main. Remove them on beta first:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "Promotion merge tree is clean."

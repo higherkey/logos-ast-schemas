@@ -1,0 +1,19 @@
+name: Clean Branch Notes
+
+on:
+  pull_request:
+    branches: [beta]
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'beta' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    uses: higherkey/ai-standards/.github/workflows/clean-branch-notes.yml@v0.6.1
+    with:
+      base-branch: ${{ github.event.pull_request.base.ref }}
+    secrets: inherit

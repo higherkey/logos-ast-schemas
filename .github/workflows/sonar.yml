@@ -1,0 +1,65 @@
+name: SonarQube Analysis
+
+on:
+  push:
+    branches: [beta]
+  pull_request:
+    branches: [beta, main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sonarcloud:
+    name: SonarCloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ENABLE_SONAR: ${{ vars.ENABLE_SONAR }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - name: Skip untrusted PRs
+        if: github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]')
+        run: |
+          echo "::notice::SonarCloud skipped for fork/Dependabot PRs without repository secrets."
+          echo "SKIP_SONAR=1" >> "$GITHUB_ENV"
+
+      - name: Check Sonar opt-in and token
+        if: env.SKIP_SONAR != '1'
+        run: |
+          set -euo pipefail
+          if [ "${ENABLE_SONAR:-}" != "true" ]; then
+            echo "::warning::SonarCloud skipped (set repository variable ENABLE_SONAR=true and secret SONAR_TOKEN to enforce)."
+            echo "## SonarCloud skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Set repository variable \`ENABLE_SONAR=true\` and secret \`SONAR_TOKEN\` to enable." >> "$GITHUB_STEP_SUMMARY"
+            echo "SKIP_SONAR=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          : "${SONAR_TOKEN:?SONAR_TOKEN is required when ENABLE_SONAR is true}"
+
+      - name: Checkout Code
+        if: env.SKIP_SONAR != '1'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: SonarCloud Scan
+        if: env.SKIP_SONAR != '1'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=higherkey_logos-ast-schemas
+            -Dsonar.organization=higherkey
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.exclusions=docs/**,.github/**
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300
