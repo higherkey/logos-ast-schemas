@@ -398,6 +398,49 @@
           "description": "When you arrive somewhere new, roll+CHA. On a hit you know someone here; on 10+ they like you."
         }
       ]
+    },
+    {
+      "id": "scrapper",
+      "class_name": "Scrapper",
+      "name": "Jory Kettle",
+      "stats": {
+        "STR": 2,
+        "DEX": 1,
+        "CON": 1,
+        "INT": -1,
+        "WIS": 0,
+        "CHA": -1
+      },
+      "max_hp": 20,
+      "damage_die": "d8",
+      "armor": 1,
+      "alignment": {
+        "name": "Loyal",
+        "description": "Take a hit meant for someone in your crew."
+      },
+      "look": "Broad and sunburnt, knuckles wrapped in tape, a welding mask pushed up on a crown of dust-red curls.",
+      "gear": [
+        "Rebar maul (close, messy)",
+        "Nail gun (near, 2 ammo)",
+        "Tyre-rubber vest (1 armor)",
+        "Canteen and a tin of salt crackers",
+        "Bolt cutters"
+      ],
+      "bonds": [
+        "Oxley Brand taught me which end of a wrench to hold. I still call him boss.",
+        "Wren Halloway is faster than me, so I make sure nobody catches her.",
+        "Sable Quay talked me out of a fight I would have lost. I have not decided whether I am grateful."
+      ],
+      "class_moves": [
+        {
+          "name": "Wall of Meat",
+          "description": "When you Defend someone by stepping in front of them, you can take the harm in their place and reduce it by 1."
+        },
+        {
+          "name": "Make It Work",
+          "description": "When you force a stuck door, a seized valve or a broken machine with brute strength, roll+STR. On a hit it moves; on 10+ it still works afterwards."
+        }
+      ]
     }
   ],
   "ast_nodes": {

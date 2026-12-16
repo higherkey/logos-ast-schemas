@@ -232,6 +232,34 @@
         {"name": "Arcane Lore", "description": "When you Spout Lore about magic, wards, or ancient rituals, you have deep scholarly insight."},
         {"name": "Ritual", "description": "Given time and a place of power, you can weave a greater magical effect at a cost."}
       ]
+    },
+    {
+      "id": "ranger",
+      "class_name": "Ranger",
+      "name": "Hollis Greenmantle",
+      "stats": {"STR": 0, "DEX": 2, "CON": 1, "INT": 0, "WIS": 1, "CHA": -1},
+      "max_hp": 21,
+      "damage_die": "d8",
+      "armor": 1,
+      "alignment": {"name": "Good", "description": "Endanger yourself to combat an unnatural threat."},
+      "look": "Moss-green hood, wind-chapped cheeks and a grey wolf named Ash who never strays more than a few steps away.",
+      "gear": [
+        "Hunter's bow (near, far)",
+        "Bundle of arrows (3 ammo)",
+        "Short spear (close, thrown, near)",
+        "Leather armor (1 armor)",
+        "Dungeon rations (5 uses)"
+      ],
+      "bonds": [
+        "I have guided Bronwen Ashgrove through the wilds before, and she owes me her life.",
+        "Pip Quillfeather moves almost as quietly as Ash. Almost.",
+        "Isolde Marrowmere's green-flame questions about the beacon worry me more than the beacon does."
+      ],
+      "class_moves": [
+        {"name": "Hunt and Track", "description": "When you follow a trail of clues left behind by passing creatures, roll+WIS. On a hit you follow them to their source."},
+        {"name": "Called Shot", "description": "When you attack a defenseless or surprised enemy at range, you can name a spot to hit instead of dealing damage."},
+        {"name": "Animal Companion", "description": "Ash the wolf fights at your side, scouts ahead and can be commanded to guard, track or hunt."}
+      ]
     }
   ]
 }
