@@ -1,0 +1,145 @@
+{
+  "id": "wyrmford-ferry",
+  "title": "The Wyrmford Ferry",
+  "system_id": "d20_srd_v1",
+  "license": "CC-BY-4.0",
+  "party": {"level": 1, "size": 4, "length": "2-3 hours"},
+  "player_intro": {
+    "tagline": "The river ferry has stopped running, the ferryman is missing, and the crossing is the only road to market.",
+    "premise": "For forty years Old Tobin Reave has poled his flat ferry across the Wyrm River twice a day. Three days ago it came back to the near bank empty, its lantern still lit. Since then nobody who tried to cross by rowboat has reached the far side, and the town of Wyrmford has a harvest rotting on its carts. The town warden, Ysolde Crane, offers 25 gold pieces and free passage for life to whoever finds Tobin and opens the crossing again.",
+    "whats_at_stake": [
+      "If the crossing stays closed another week, Wyrmford's harvest spoils and the town goes hungry this winter.",
+      "Tobin is old and was hurt when he vanished. The longer he is gone, the less likely he comes back."
+    ],
+    "how_to_play": [
+      "Say what your character does in plain words. When it calls for a roll, Logos rolls a d20 and adds your bonus against the target number.",
+      "On an attack or a death save, a natural 20 always succeeds and a natural 1 always fails. On other checks only the total counts."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "ferry_landing",
+    "title": "An Empty Ferry",
+    "summary": "Grey mist hangs over the wide brown river. At the landing the flat ferry rocks against its ropes, its pole lying across the deck and its lantern still burning after three days. Warden Ysolde Crane stands on the jetty with a crossbow on her shoulder, and behind her a line of loaded carts waits under tarpaulins.",
+    "entity_ids": ["warden_crane", "the_mist"]
+  },
+  "locations": [
+    {
+      "id": "ferry_landing",
+      "name": "Wyrmford Landing",
+      "description": "A timber jetty, a toll hut, and the ferry itself: a broad raft with rails, a drum winch and a guide rope strung across the river. The rope sags into the water halfway over."
+    },
+    {
+      "id": "midstream",
+      "name": "Midstream",
+      "description": "Where the mist is thickest. The guide rope runs past a gravel bar with a drowned willow, and something has chewed through two of the rope's strands. The current is strong enough to spin a rowboat."
+    },
+    {
+      "id": "reed_island",
+      "name": "Heron Island",
+      "description": "A low island of reeds and mud in the middle of the river, with a ruined fishing hut on stilts. Crude totems of bone and river glass ring the hut."
+    },
+    {
+      "id": "far_bank",
+      "name": "The Far Bank Tollhouse",
+      "description": "A stone tollhouse on the far bank, shuttered and cold. Its winch has been smashed, and wet clawed tracks lead from the water to the door and back again."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "warden_crane",
+      "name": "Warden Ysolde Crane",
+      "description": "Lean, weather-beaten town warden who has not slept properly in three days.",
+      "wants": "The crossing open before the harvest rots, and someone to blame who is not her town."
+    },
+    {
+      "id": "tobin_reave",
+      "name": "Old Tobin Reave",
+      "description": "The ferryman: seventy, stubborn, and held in the fishing hut on Heron Island with a broken ankle.",
+      "wants": "To get back to his ferry, and to stop the creatures hurting anyone else."
+    },
+    {
+      "id": "gilla_mudtoe",
+      "name": "Gilla Mudtoe",
+      "description": "A small, nervous river goblin who speaks broken Common and keeps bringing Tobin fish.",
+      "wants": "For her clan to stop being hungry, and for the strangers not to kill her."
+    }
+  ],
+  "threats": [
+    {
+      "id": "the_mist",
+      "text": "The River Mist: thick enough to hide the far bank. Boats that leave the guide rope get lost and drift toward the island."
+    },
+    {
+      "id": "mudtoe_clan",
+      "text": "The Mudtoe Clan: a starving band of river goblins on Heron Island. They cut the rope and took Tobin to make him ferry them across to the town's granary."
+    },
+    {
+      "id": "giant_crabs",
+      "text": "The Shoal Crabs: two crabs the size of wagon wheels that the goblins feed and set on anyone who comes near the island."
+    }
+  ],
+  "creatures": [
+    {
+      "id": "river_goblin",
+      "name": "River Goblin",
+      "level": 1,
+      "perception": 1,
+      "ac": 13,
+      "saves": {"STR": -1, "DEX": 2, "CON": 0},
+      "hp": 7,
+      "speed": "30 feet, swim 20 feet",
+      "strikes": [
+        {"name": "Fishing spear", "attack": 4, "damage": "1d6+2 piercing"},
+        {"name": "Sling", "attack": 4, "damage": "1d4+2 bludgeoning"}
+      ],
+      "description": "Thin and hungry. They fight from the reeds, flee into the water when hurt, and surrender if Gilla is threatened."
+    },
+    {
+      "id": "shoal_crab",
+      "name": "Shoal Crab",
+      "level": 1,
+      "perception": 0,
+      "ac": 15,
+      "saves": {"STR": 2, "DEX": 0, "CON": 1},
+      "hp": 13,
+      "speed": "30 feet, swim 30 feet",
+      "strikes": [
+        {"name": "Claw", "attack": 3, "damage": "1d6+1 bludgeoning"}
+      ],
+      "description": "A heavy shelled crab that grabs with one claw and drags its prey toward the water. Fire or a loud noise makes it back away."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "midstream_ambush",
+      "name": "Spears in the Mist",
+      "location_id": "midstream",
+      "threat": "low",
+      "xp": 100,
+      "creatures": [{"creature_id": "river_goblin", "count": 2}],
+      "setup": "Two goblins hide on the gravel bar, sawing at the guide rope. They throw spears as the ferry or boat comes out of the mist.",
+      "tactics": "They try to cut the rope and let the current carry the party toward the island. If one drops, the other dives and swims for the island."
+    },
+    {
+      "id": "island_shore",
+      "name": "The Crabs of Heron Island",
+      "location_id": "reed_island",
+      "threat": "moderate",
+      "xp": 150,
+      "creatures": [{"creature_id": "shoal_crab", "count": 2}],
+      "setup": "Two shoal crabs lurk in the shallows where boats can land. A goblin on the hut's stilts bangs a pot to call them.",
+      "tactics": "Each crab grabs one target and drags it toward deeper water. Torches or a loud noise make them let go and back off."
+    }
+  ],
+  "treasure": [
+    "Warden Crane's reward: 25 gold pieces and free passage for life on the Wyrmford ferry.",
+    "In the fishing hut: Tobin's purse (12 silver pieces), a Potion of Healing (2d4+2 HP), and a river-glass amulet the goblins treasure."
+  ],
+  "gm_notes": [
+    "Length and shape: two to three hours. Act 1 is the landing and the crossing in the mist. Act 2 is landing on Heron Island past the crabs. Act 3 is the hut, Tobin and the goblins.",
+    "The goblins are hungry, not evil. Gilla can be talked to (Persuasion or Insight). If the party offers food or a share of the town's grain, the clan lets Tobin go and helps mend the rope.",
+    "Ways to end it: fight the clan and free Tobin; strike a bargain that feeds the goblins and opens the crossing; or sneak Tobin out at night (Stealth) and leave the goblins to try again later.",
+    "The mist is the clock. Each hour of table time it thickens. Losing the guide rope means a DC 12 Survival check to steer, or the boat drifts to the island's far side.",
+    "Warden Crane would rather the goblins were driven off for good. Whether the party tells her about any bargain is their choice; show what each answer costs the town and the clan."
+  ]
+}
