@@ -1,19 +1,404 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "pbta_v1",
-  "title": "Powered by the Apocalypse (PbtA) Action AST",
-  "version": "v0.1.0",
+  "title": "Powered by the Apocalypse (PbtA) Baseline",
+  "short_name": "Powered by the Apocalypse",
+  "version": "v0.2.0",
   "license": "CC-BY-4.0",
+  "attribution": "Original wording by Project Logos. Basic move names follow Dungeon World by Sage LaTorra and Adam Koebel (CC BY 3.0); the 2d6 move structure follows the Powered by the Apocalypse family of games.",
   "function_contract": "pbta_eval(roll_total: int)",
+  "resolution": {
+    "inputs": {
+      "modifier": {
+        "min": -3,
+        "max": 3
+      }
+    },
+    "dice": {
+      "roll": "2d6"
+    },
+    "total": "sum(roll) + modifier",
+    "tiers": [
+      {
+        "id": "strong",
+        "when": "total >= 10"
+      },
+      {
+        "id": "weak",
+        "when": "total >= 7",
+        "gm": {
+          "style": "soft",
+          "fallback": "offer_cost"
+        }
+      },
+      {
+        "id": "miss",
+        "when": "true",
+        "gm": {
+          "style": "hard",
+          "fallback": "deal_damage"
+        }
+      }
+    ]
+  },
+  "stats": {
+    "STR": "force, muscle and hard work",
+    "DEX": "speed, aim and quick hands",
+    "CON": "toughing it out",
+    "INT": "know-how and figuring things out",
+    "WIS": "reading people and places",
+    "CHA": "talk, trade and nerve"
+  },
   "moves": [
-    {"id":"defy_danger","name":"Defy Danger","description":"Act despite an imminent threat or push through a dangerous situation."},
-    {"id":"hack_and_slash","name":"Hack and Slash","description":"Attack an enemy in close melee combat.","stat":"str"},
-    {"id":"volley","name":"Volley","description":"Attack an enemy at range with a thrown or fired weapon.","stat":"dex"},
-    {"id":"defend","name":"Defend","description":"Stand guard over a person, item or place to protect it from harm.","stat":"con"},
-    {"id":"spout_lore","name":"Spout Lore","description":"Recall what you know about a person, place, creature or thing.","stat":"int"},
-    {"id":"discern_realities","name":"Discern Realities","description":"Closely study a situation or person to learn what is really going on.","stat":"wis"},
-    {"id":"parley","name":"Parley","description":"Use leverage to get someone to do what you want through talk.","stat":"cha"},
-    {"id":"aid_or_interfere","name":"Aid or Interfere","description":"Help or hinder another character who is making a move."}
+    {
+      "id": "defy_danger",
+      "name": "Defy Danger",
+      "description": "Act despite an imminent threat or push through a dangerous situation. The stat depends on how you do it.",
+      "stat": "varies",
+      "stats": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "CHA"
+      ],
+      "outcomes": {
+        "strong": "You get through clean; the danger never touches you.",
+        "weak": "You get through, but the GM offers a worse outcome, a hard bargain or an ugly choice.",
+        "miss": "The danger lands. The GM makes a move and things get worse."
+      }
+    },
+    {
+      "id": "hack_and_slash",
+      "name": "Hack and Slash",
+      "description": "Attack an enemy in close melee combat.",
+      "stat": "STR",
+      "outcomes": {
+        "strong": "You hurt them and deal your damage. You may push for more damage, but that leaves you open to a counter.",
+        "weak": "You deal your damage, but they hit back or you end up somewhere worse.",
+        "miss": "It goes wrong. The GM makes a move against you."
+      }
+    },
+    {
+      "id": "volley",
+      "name": "Volley",
+      "description": "Attack an enemy at range with a thrown or fired weapon.",
+      "stat": "DEX",
+      "outcomes": {
+        "strong": "A clean shot: deal your damage.",
+        "weak": "You hit and deal your damage, but choose one: you move into danger to get the shot, you burn ammunition, or you take less damage.",
+        "miss": "You miss, and the GM makes a move."
+      }
+    },
+    {
+      "id": "defend",
+      "name": "Defend",
+      "description": "Stand guard over a person, item or place to protect it from harm.",
+      "stat": "CON",
+      "outcomes": {
+        "strong": "You hold firm. Nothing reaches what you guard unless it goes through you, and you may redirect an attack to yourself.",
+        "weak": "You hold, but it costs you: take the hit yourself, or something small slips past.",
+        "miss": "Your guard breaks. The GM makes a move."
+      }
+    },
+    {
+      "id": "spout_lore",
+      "name": "Spout Lore",
+      "description": "Recall what you know about a person, place, creature or thing.",
+      "stat": "INT",
+      "outcomes": {
+        "strong": "You know something useful and true about it, and the GM tells you how it helps right now.",
+        "weak": "You know something interesting; working out how it helps is up to you.",
+        "miss": "What you remember is wrong or missing, and the GM makes a move."
+      }
+    },
+    {
+      "id": "discern_realities",
+      "name": "Discern Realities",
+      "description": "Closely study a situation or person to learn what is really going on.",
+      "stat": "WIS",
+      "outcomes": {
+        "strong": "Ask the GM three questions about the situation, and act on the answers for +1.",
+        "weak": "Ask the GM one question about the situation.",
+        "miss": "You notice nothing useful, and the GM makes a move."
+      }
+    },
+    {
+      "id": "parley",
+      "name": "Parley",
+      "description": "Use leverage to get someone to do what you want through talk.",
+      "stat": "CHA",
+      "outcomes": {
+        "strong": "They do what you ask once you give them what they want, or a believable promise of it.",
+        "weak": "They want something more concrete first: proof, payment or a show of good faith.",
+        "miss": "Talk breaks down and the GM makes a move."
+      }
+    },
+    {
+      "id": "aid_or_interfere",
+      "name": "Aid or Interfere",
+      "description": "Help or hinder another character who is making a move.",
+      "stat": "none",
+      "outcomes": {
+        "strong": "Your help or hindrance gives them +1 or -2 to their roll.",
+        "weak": "You give them +1 or -2, but you share whatever cost or danger comes from it.",
+        "miss": "You get in the way. The GM makes a move on both of you."
+      }
+    },
+    {
+      "id": "last_breath",
+      "name": "Last Breath",
+      "stat": "none",
+      "trigger_only": true,
+      "description": "When a character drops to 0 HP they see the end coming and roll with no stat to see what happens.",
+      "outcomes": {
+        "strong": "Not today. You come back at 1 HP.",
+        "weak": "Something offers you a deal and you take it: you come back at 1 HP, and the GM names what it costs.",
+        "miss": "This is where your story ends."
+      }
+    }
+  ],
+  "gm_moves": [
+    {
+      "id": "show_signs",
+      "name": "Show Signs of Trouble",
+      "description": "Hint at a threat before it arrives: dust on the horizon, a smell, a sound that should not be there."
+    },
+    {
+      "id": "deal_damage",
+      "name": "Deal Damage",
+      "description": "Hurt a character, as much as the source of harm deserves."
+    },
+    {
+      "id": "use_up_resources",
+      "name": "Use Up Their Resources",
+      "description": "Burn fuel, water, ammunition, medicine or trade goods they are counting on."
+    },
+    {
+      "id": "turn_move_back",
+      "name": "Turn Their Move Back on Them",
+      "description": "Let what they just tried come back against them."
+    },
+    {
+      "id": "separate_them",
+      "name": "Separate Them",
+      "description": "Split the group with distance, walls, a crowd or a choice."
+    },
+    {
+      "id": "give_opportunity",
+      "name": "Give an Opportunity",
+      "description": "Offer a chance that suits a character's skills or goals."
+    },
+    {
+      "id": "show_downside",
+      "name": "Show a Downside to Their Role or Gear",
+      "description": "Let a strength, tool or habit work against them right now."
+    },
+    {
+      "id": "offer_cost",
+      "name": "Offer an Opportunity with a Cost",
+      "description": "Put what they want in reach, at a price they have to choose to pay."
+    },
+    {
+      "id": "tell_requirements",
+      "name": "Tell Them the Requirements or Consequences",
+      "description": "Say what it will take or what will follow, then ask what they do."
+    },
+    {
+      "id": "reveal_truth",
+      "name": "Reveal an Unwelcome Truth",
+      "description": "Bring a hidden fact into the open that makes things harder."
+    },
+    {
+      "id": "use_location_move",
+      "name": "Use a Location Move",
+      "description": "Let the place act: a collapse, a dust storm, failing power, bad water."
+    },
+    {
+      "id": "put_in_spot",
+      "name": "Put Someone in a Spot",
+      "description": "Put a character in immediate danger or a hard choice, and ask what they do."
+    }
+  ],
+  "damage": {
+    "minor": "d4",
+    "normal": "d6",
+    "severe": "d10"
+  },
+  "pregens": [
+    {
+      "id": "runner",
+      "class_name": "Runner",
+      "name": "Wren Halloway",
+      "stats": {
+        "STR": 0,
+        "DEX": 2,
+        "CON": 1,
+        "INT": 0,
+        "WIS": 1,
+        "CHA": -1
+      },
+      "max_hp": 18,
+      "damage_die": "d6",
+      "armor": 1,
+      "alignment": {
+        "name": "Free",
+        "description": "Get someone out of a place they cannot leave on their own."
+      },
+      "look": "Wiry and sunburnt, goggles pushed up on a shaved head, a scarf wound over a patched duster.",
+      "gear": [
+        "Sawn-off scattergun (near, 2 ammo)",
+        "Hooked knife (close)",
+        "Patched road leathers (1 armor)",
+        "Two canteens and a filter straw",
+        "Rope, grapnel and a hand-cranked torch"
+      ],
+      "bonds": [
+        "I owe Dr. Ines Marrow for stitching me up after the Glass Road. I have not paid her back yet.",
+        "Oxley Brand talks too much, but nobody else makes me laugh out here.",
+        "Sable Quay knows a secret about where I came from. I want it to stay buried."
+      ],
+      "class_moves": [
+        {
+          "name": "Know the Ways",
+          "description": "When you plot a route through the wastes or a ruin, roll+WIS. On a hit you find a way through; on 10+ it is safe as well."
+        },
+        {
+          "name": "Light on Your Feet",
+          "description": "When you Defy Danger by running, climbing or slipping away, take +1."
+        }
+      ]
+    },
+    {
+      "id": "fixer",
+      "class_name": "Fixer",
+      "name": "Oxley Brand",
+      "stats": {
+        "STR": 1,
+        "DEX": 0,
+        "CON": 0,
+        "INT": 2,
+        "WIS": 0,
+        "CHA": -1
+      },
+      "max_hp": 20,
+      "damage_die": "d6",
+      "armor": 1,
+      "alignment": {
+        "name": "Practical",
+        "description": "Make a broken thing work again for someone who needs it."
+      },
+      "look": "Heavy-set, grease to the elbows, a welder's mask hung on his back and a toolbelt that clanks.",
+      "gear": [
+        "Pipe wrench (close, messy)",
+        "Nail gun (near, 3 ammo)",
+        "Leather apron and welding gloves (1 armor)",
+        "Toolkit with spare parts (3 uses)",
+        "Jar of homebrewed lamp oil"
+      ],
+      "bonds": [
+        "Wren Halloway has pulled me out of two collapses. I trust her with my life.",
+        "Dr. Ines Marrow thinks machines are dangerous. I will prove her wrong.",
+        "Sable Quay promised me a working generator if this job pays off."
+      ],
+      "class_moves": [
+        {
+          "name": "Jury-Rig",
+          "description": "When you fix or rebuild a machine with what is at hand, roll+INT. On 10+ it works as well as new. On 7-9 it works for now, but the GM picks a fault."
+        },
+        {
+          "name": "Read the Machine",
+          "description": "When you study a pre-Fall device, ask the GM one question about what it does or who last used it, even on a miss."
+        }
+      ]
+    },
+    {
+      "id": "healer",
+      "class_name": "Healer",
+      "name": "Dr. Ines Marrow",
+      "stats": {
+        "STR": -1,
+        "DEX": 0,
+        "CON": 1,
+        "INT": 1,
+        "WIS": 2,
+        "CHA": 0
+      },
+      "max_hp": 16,
+      "damage_die": "d4",
+      "armor": 0,
+      "alignment": {
+        "name": "Caring",
+        "description": "Put yourself at risk to keep someone else alive."
+      },
+      "look": "Grey braids, steady hands, a cracked pair of reading glasses and a satchel marked with a faded red cross.",
+      "gear": [
+        "Scalpel and bone saw (hand)",
+        "Medic satchel with bandages and painkillers (4 uses, heal 1d8 HP each)",
+        "Bottle of iodine and a water test kit",
+        "Heavy wool coat",
+        "A notebook of every patient she has lost"
+      ],
+      "bonds": [
+        "Oxley Brand drinks too much lamp oil. One day I will have to save him from himself.",
+        "Wren Halloway is reckless, and I am the one who will stitch her up.",
+        "Sable Quay is charming, which is why I check every promise they make."
+      ],
+      "class_moves": [
+        {
+          "name": "Patch Up",
+          "description": "When you treat someone's wounds in a calm moment, roll+WIS. On 10+ heal 1d8 HP. On 7-9 heal 1d8 HP, but you use up a supply."
+        },
+        {
+          "name": "Diagnose",
+          "description": "When you examine a sick person, animal or water source, roll+INT. On a hit you learn what is wrong; on 10+ you also know what fixes it."
+        }
+      ]
+    },
+    {
+      "id": "envoy",
+      "class_name": "Envoy",
+      "name": "Sable Quay",
+      "stats": {
+        "STR": 0,
+        "DEX": 1,
+        "CON": 0,
+        "INT": 0,
+        "WIS": -1,
+        "CHA": 2
+      },
+      "max_hp": 17,
+      "damage_die": "d6",
+      "armor": 1,
+      "alignment": {
+        "name": "Ambitious",
+        "description": "Make a deal that leaves you owed a favour."
+      },
+      "look": "Sharp-featured, a tailored coat made from an old flag, silver rings on every finger and a ready smile.",
+      "gear": [
+        "Long-barrelled revolver (near, 3 ammo)",
+        "Folding knife (hand)",
+        "Flag coat lined with plates (1 armor)",
+        "Pouch of trade tokens and bottle caps",
+        "A letter of safe passage from three different settlements"
+      ],
+      "bonds": [
+        "Wren Halloway and I have a past. She does not trust me yet.",
+        "Oxley Brand can fix anything; I need him on my side.",
+        "Dr. Ines Marrow sees through my lies, so I try not to tell her any."
+      ],
+      "class_moves": [
+        {
+          "name": "Silver Tongue",
+          "description": "When you Parley with someone who has already heard you out once, take +1."
+        },
+        {
+          "name": "Everyone Knows Someone",
+          "description": "When you arrive somewhere new, roll+CHA. On a hit you know someone here; on 10+ they like you."
+        }
+      ]
+    }
   ],
   "ast_nodes": {
     "root": {
@@ -32,17 +417,27 @@
       "type": "switch",
       "branches": [
         {
-          "condition": { "operator": "GTE", "target": 10 },
+          "condition": {
+            "operator": "GTE",
+            "target": 10
+          },
           "result": "STRONG_HIT",
           "narrative_outcome": "Full success with no mechanical complication."
         },
         {
-          "condition": { "operator": "BETWEEN", "min": 7, "max": 9 },
+          "condition": {
+            "operator": "BETWEEN",
+            "min": 7,
+            "max": 9
+          },
           "result": "WEAK_HIT",
           "narrative_outcome": "Partial success; success with cost or compromise."
         },
         {
-          "condition": { "operator": "LTE", "target": 6 },
+          "condition": {
+            "operator": "LTE",
+            "target": 6
+          },
           "result": "MISS",
           "narrative_outcome": "Failure; GM makes a Move."
         }

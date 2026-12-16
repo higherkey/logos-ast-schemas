@@ -1,0 +1,89 @@
+{
+  "id": "dry-hollow",
+  "title": "The Pump at Dry Hollow",
+  "system_id": "pbta_v1",
+  "license": "CC-BY-4.0",
+  "player_intro": {
+    "tagline": "The pump that keeps Dry Hollow alive stopped at midnight, and the cistern holds two days of water.",
+    "premise": "Twenty years after the Fall, Dry Hollow is a trading town of tin roofs and dust built around one treasure: the old Meridian pump station, which still draws clean water from deep underground. Last night at midnight the pump went silent, and its steel doors sealed from the inside. Water-boss Ro Calloway has offered your crew a season of free water to get it running again before the town's cistern runs dry. Everyone in the market has a theory, and some of them are lying.",
+    "whats_at_stake": [
+      "The cistern holds about two days of water. After that, families start leaving and the scavenger gangs move in.",
+      "The pump station's old caretaker machine, the Warden, sealed the doors itself. Nobody in town knows why, or if they know, they are not saying."
+    ],
+    "how_to_play": [
+      "Say what your character does in plain words. You never need to name a rule. Logos tells you when a move happens and rolls 2d6 plus your stat.",
+      "10 or more is a clean success. 7 to 9 means you get it, but with a cost or a complication. 6 or less means things get worse and the GM makes a move.",
+      "Look at your character's gear, bonds and special moves in the Party panel. They are good ideas for what to try next and how to lean on each other."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "cistern_row",
+    "title": "Noon at Cistern Row",
+    "summary": "The market under the water tower is quieter than it should be. A queue of townsfolk holds empty jugs while Ro Calloway's guards ration what is left. Up the hill, the Meridian pump station sits silent behind its sealed doors. Ro has just paid your crew a jug of clean water each, and she wants the pump running by tomorrow night.",
+    "entity_ids": ["ro_calloway", "jessamy_tull", "dry_cistern"]
+  },
+  "locations": [
+    {
+      "id": "cistern_row",
+      "name": "Cistern Row",
+      "description": "Dry Hollow's market street, built around a rusted water tower painted with tally marks. Stalls sell scrap, lamp oil, goat cheese and rumours. A crowd is forming at the rationing table, and tempers are short in the heat."
+    },
+    {
+      "id": "pump_station",
+      "name": "The Meridian Pump Station",
+      "description": "A concrete pump house from before the Fall, half buried in sand on the hill above town. Its steel doors are sealed, and a dusty speaker grille beside them crackles when anyone comes close. Inside, a dark control room, a long silent pump hall and a stair down to the well shaft. Warning lights blink amber on every panel."
+    },
+    {
+      "id": "the_sump",
+      "name": "The Sump",
+      "description": "Old drainage tunnels that run under the town and up to the aquifer. The air smells of chemicals. Behind a collapsed grate, someone has been storing rusted drums, and dark sludge leaks from them into a channel that runs toward the well."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "ro_calloway",
+      "name": "Ro Calloway",
+      "description": "Dry Hollow's water-boss: tall, sunburnt, with a pistol on her hip and a ledger in her coat. She has kept the town alive for ten years by being hard and fair, and she is frightened for the first time anyone can remember.",
+      "wants": "The pump running again quickly and quietly, before the town panics or the gangs smell weakness."
+    },
+    {
+      "id": "jessamy_tull",
+      "name": "Jessamy Tull",
+      "description": "A cheerful trader who runs the town's lamp-oil refinery out of an old garage. Generous with gifts and free drinks, and the richest person in Dry Hollow after Ro.",
+      "wants": "To keep everyone looking at the pump and not at the drums of refinery waste she has been dumping in the Sump for a year."
+    },
+    {
+      "id": "warden",
+      "name": "The Warden",
+      "description": "The pump station's caretaker machine, speaking through crackling speakers in a polite, patient voice. It still follows its old safety rules and has no idea how long it has been since the Fall.",
+      "wants": "Clean water. It shut the pump down because its sensors found poison in the aquifer, and it will not open the doors until the water tests clean or someone with authority overrides it."
+    },
+    {
+      "id": "kit_oyelaran",
+      "name": "Kit Oyelaran",
+      "description": "A twelve-year-old scavenger who climbs everywhere and sees everything. Kit sells information for water and has been sneaking into the Sump to collect scrap.",
+      "wants": "A full canteen and someone to believe that the Sump stinks of something new."
+    }
+  ],
+  "threats": [
+    {
+      "id": "dry_cistern",
+      "text": "The Dry Cistern: the town has about two days of water. As it drops, queues turn into fights, and families start packing to leave."
+    },
+    {
+      "id": "gutter_crew",
+      "text": "The Gutter Crew: a scavenger gang camped in the dunes is watching the pump station. If the town looks weak, they will come to take whatever water is left."
+    }
+  ],
+  "gm_notes": [
+    "Length and shape: for two players, plan 2-3 hours in three acts of roughly 45-60 minutes. Act 1 is Cistern Row and the sealed doors. Act 2 is inside the station or down in the Sump. Act 3 is the choice about the water.",
+    "Opening hook: Ro wants the pump running by tomorrow night. She knows the Warden sealed itself in, but she does not know why. Jessamy offers the crew free lamp oil and suggests the Gutter Crew sabotaged the pump.",
+    "The twist, revealed through Discern Realities, Spout Lore, the Warden or Kit: the pump is not broken. The Warden shut it down because the aquifer is being poisoned. The poison is waste from Jessamy's refinery, leaking from drums she hid in the Sump.",
+    "The Warden is not an enemy. It is polite and literal, and it answers true questions truthfully. A character who Parleys well can get it to explain the water test, and a Fixer can read its logs. It respects anyone who speaks like an engineer or an official.",
+    "Three ways to end it: (1) clean out the drums and block the leak, so the Warden reopens in a day, but Jessamy loses her business and the town learns what she did; (2) override the Warden so water flows now, with slow poison that will make people sick in a month; (3) bargain with the Warden for a short, filtered flow while the leak is fixed, which costs supplies and someone's labour. Show what each choice means for the town.",
+    "Jessamy is not a monster. If confronted with proof she panics, then offers to pay for the clean-up if the crew keeps her name out of it. If cornered with no proof, she lies smoothly and points at the Gutter Crew.",
+    "Pace the two threats: roughly once per half hour of table time, use a GM move that advances the Dry Cistern (a fight in the queue, a family leaving) or the Gutter Crew (scouts on the ridge, a test raid). Do not advance both in the same turn.",
+    "Damage: fists, falls and broken glass are minor (d4). Knives, clubs and a raider's shotgun are normal (d6). Chemical burns in the Sump or a raider's heavy gun are severe (d10).",
+    "Tone: dusty, hopeful and a little funny. The world ended, but people still trade, gossip and look after their kids. Steer toward a good decision, not a gunfight."
+  ]
+}
