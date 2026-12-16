@@ -1,0 +1,96 @@
+{
+  "id": "last-signal",
+  "title": "The Last Signal",
+  "system_id": "pbta_v1",
+  "license": "CC-BY-4.0",
+  "player_intro": {
+    "tagline": "The old radio mast on Sparrow Ridge started broadcasting again, and it is calling Dry Hollow by name.",
+    "premise": "Nobody has heard a radio voice from outside in twenty years. Two nights ago the dead mast on Sparrow Ridge lit up, and now every scrap radio in Dry Hollow picks up the same calm message on a loop: a convoy with medicine and seed stock is coming, and it needs a guide to the town. Half the town wants to believe it. The other half remembers the last convoy, the one that took everything. Ro Calloway wants your crew to climb the ridge and find out who is talking.",
+    "whats_at_stake": [
+      "If the convoy is real, it carries medicine the town has not seen since the Fall, and it is waiting for an answer.",
+      "If it is a trap, whoever answers it leads raiders straight to the cistern."
+    ],
+    "how_to_play": [
+      "Say what your character does in plain words. Logos tells you when a move happens and rolls 2d6 plus your stat.",
+      "10 or more is a clean success. 7 to 9 means you get it with a cost. 6 or less and the GM makes a move.",
+      "Use your bonds. They name the people in your crew you trust, owe or worry about, and they are good reasons to help each other."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "ridge_road",
+    "title": "Static on the Wind",
+    "summary": "Wind scours the switchback road up Sparrow Ridge, carrying grit and the faint crackle of a voice from the crew's handset. At the top a skeletal mast blinks a red light for the first time in twenty years. Halfway up, a burned-out bus blocks the road, and someone has painted a fresh arrow on its side pointing up the hill.",
+    "entity_ids": ["signal_voice", "the_storm"]
+  },
+  "locations": [
+    {
+      "id": "ridge_road",
+      "name": "Sparrow Ridge Road",
+      "description": "A cracked switchback road with a burned bus across it, rusted guardrails and a long drop to the dry riverbed below. Fresh tyre tracks, a day old, go up and do not come back."
+    },
+    {
+      "id": "relay_hut",
+      "name": "The Relay Hut",
+      "description": "A concrete hut at the foot of the mast, its door freshly oiled. Inside: humming batteries, a patched transmitter, a camp bed, and a wall of hand-drawn maps with Dry Hollow circled in red."
+    },
+    {
+      "id": "mast_top",
+      "name": "The Mast",
+      "description": "Ninety feet of rusted lattice and a narrow ladder to a dish and a blinking red lamp. From the top you can see the dust of a column of vehicles on the eastern flats, a day's drive out."
+    },
+    {
+      "id": "eastern_flats",
+      "name": "The Eastern Flats",
+      "description": "Salt pans and old billboards. The convoy has made camp around a dead gas station: six trucks, a water tanker, and more guns than a medical convoy needs."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "signal_voice",
+      "name": "Mara Voss",
+      "description": "The calm voice on the radio: a former radio engineer living alone in the relay hut, who rebuilt the transmitter from scrap.",
+      "wants": "To bring the convoy to Dry Hollow, because her brother is driving the lead truck and she believes everything he tells her."
+    },
+    {
+      "id": "convoy_lead",
+      "name": "Dace Voss",
+      "description": "Mara's brother, charming and tired, leading the convoy. He has medicine, and he has made promises to the people who own the trucks.",
+      "wants": "Safe passage to a town with water, and a way to pay off the convoy's backers without anyone getting hurt. He is not sure that is possible."
+    },
+    {
+      "id": "quartermaster_rook",
+      "name": "Quartermaster Rook",
+      "description": "The convoy's real boss: polite, patient, and in charge of the guns.",
+      "wants": "Control of a working water pump, by agreement if he can get it and by force if he cannot."
+    },
+    {
+      "id": "ro_calloway",
+      "name": "Ro Calloway",
+      "description": "Dry Hollow's water-boss, back in town, listening on her own radio.",
+      "wants": "The medicine, without giving away the pump. She will not say what she would trade for it."
+    }
+  ],
+  "threats": [
+    {
+      "id": "the_storm",
+      "text": "The Dust Storm: building in the west. When it hits the ridge, the radio goes dead and the road down becomes deadly."
+    },
+    {
+      "id": "convoy_guns",
+      "text": "Rook's Guns: if the convoy reaches Dry Hollow with no agreement, Rook takes the pump station."
+    },
+    {
+      "id": "town_panic",
+      "text": "Dry Hollow's Fear: the longer the town hears the broadcast with no answer, the closer some hothead comes to riding out and starting a fight."
+    }
+  ],
+  "gm_notes": [
+    "Length and shape: two to three hours in three acts. Act 1 is the climb and meeting Mara. Act 2 is learning about the convoy, from the mast, the radio or a drive to the flats. Act 3 is the answer the crew sends, and what it costs.",
+    "Mara is honest and wrong. She believes her brother. Dace is honest and trapped. Rook is the danger, and he is reasonable right up until he is not.",
+    "The truth, through Discern Realities, Spout Lore, Mara's maps or a careful Parley with Dace: the medicine is real, and so is Rook's plan to take the pump. Dace has been trying to find a way to deliver one without the other.",
+    "Ways to end it: (1) guide the convoy in under terms the town can enforce; (2) send them away and lose the medicine; (3) help Dace split the medicine trucks from Rook's guns; (4) answer with a lie and lead the convoy somewhere else. Make the cost of each choice plain before the last roll.",
+    "Pace the threats: show the storm building every half hour of table time; let the town's panic crackle over the radio when the crew is slow; bring Rook's guns closer on a miss.",
+    "Damage: a fall on the mast or a crash on the road is severe (d10). A fight with convoy guards is normal (d6). Grit, cold and cuts on rusted steel are minor (d4).",
+    "Tone: hopeful and tense. Most people here want the same things. Give the crew room to be the ones who find a way."
+  ]
+}
