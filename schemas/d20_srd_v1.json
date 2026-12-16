@@ -3,7 +3,7 @@
   "id": "d20_srd_v1",
   "title": "5e System Reference Rules (summarised)",
   "short_name": "5e SRD",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "license": "CC-BY-4.0",
   "attribution": "Rules summarised in original wording from the System Reference Document 5.1 (Wizards of the Coast LLC), used under Creative Commons Attribution 4.0 International (CC-BY-4.0). Not the original text.",
   "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
@@ -12,9 +12,9 @@
     "dice": {"d20": "1d20"},
     "total": "sum(d20) + modifier",
     "tiers": [
-      {"id": "critical_success", "when": "max(d20) == 20"},
-      {"id": "success", "when": "max(d20) != 1 and total >= dc"},
-      {"id": "failure", "when": "max(d20) != 1 and total < dc"},
+      {"id": "critical_success", "when": "max(d20) == 20 and total >= dc"},
+      {"id": "success", "when": "total >= dc"},
+      {"id": "failure", "when": "max(d20) != 1"},
       {"id": "critical_failure", "when": "true"}
     ]
   },
@@ -75,6 +75,17 @@
   "moves": [
     {
       "id": "attack", "name": "Attack", "attack": true, "against": "ac", "stat": "attack", "actions": 1,
+      "resolution": {
+        "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
+        "dice": {"d20": "1d20"},
+        "total": "sum(d20) + modifier",
+        "tiers": [
+          {"id": "critical_success", "when": "max(d20) == 20"},
+          {"id": "success", "when": "max(d20) != 1 and total >= dc"},
+          {"id": "failure", "when": "max(d20) != 1"},
+          {"id": "critical_failure", "when": "true"}
+        ]
+      },
       "effects": {"critical_success": {"damage": "weapon", "multiplier": 2}, "success": {"damage": "weapon"}},
       "description": "Make a melee or ranged weapon attack against a target's AC.",
       "outcomes": {
@@ -196,6 +207,17 @@
     },
     {
       "id": "death_save", "name": "Death Saving Throw", "stat": "none", "trigger_only": true, "dc_formula": "10", "actions": 0,
+      "resolution": {
+        "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
+        "dice": {"d20": "1d20"},
+        "total": "sum(d20) + modifier",
+        "tiers": [
+          {"id": "critical_success", "when": "max(d20) == 20"},
+          {"id": "success", "when": "max(d20) != 1 and total >= dc"},
+          {"id": "failure", "when": "max(d20) != 1"},
+          {"id": "critical_failure", "when": "true"}
+        ]
+      },
       "description": "Automatic check at the start of a dying character's turn against DC 10.",
       "outcomes": {
         "critical_success": "Natural 20: you rally and stabilise at once.",
