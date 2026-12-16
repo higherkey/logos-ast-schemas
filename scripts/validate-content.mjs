@@ -297,6 +297,15 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   }
   if (s.resolution !== undefined) {
     const tierIds = checkResolution(s.resolution, file) ?? [];
+    // A move may carry its own rules (the 5e SRD's Attack: a natural 20 always hits). It must take the same inputs
+    // and give the same tiers as the system, so callers, outcome text, effects and recovery keep working.
+    const inputKeys = JSON.stringify(Object.keys(s.resolution.inputs ?? {}).sort());
+    for (const m of items(s.moves, file, 'moves')) {
+      if (m.resolution === undefined) continue;
+      const own = checkResolution(m.resolution, `${file} ${m.id}`) ?? [];
+      if (JSON.stringify(own) !== JSON.stringify(tierIds)) fail(file, `${m.id}.resolution`, `tiers must be ${tierIds.join(', ')}, as in the system`);
+      if (JSON.stringify(Object.keys(m.resolution.inputs ?? {}).sort()) !== inputKeys) fail(file, `${m.id}.resolution`, 'inputs must match the system resolution inputs');
+    }
     for (const m of items(s.moves, file, 'moves')) {
       if (m.outcomes === undefined) continue;
       const keys = Object.keys(m.outcomes ?? {});
