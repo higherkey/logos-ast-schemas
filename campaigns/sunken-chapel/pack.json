@@ -1,0 +1,101 @@
+{
+  "id": "sunken-chapel",
+  "title": "The Sunken Chapel",
+  "system_id": "dungeon_world_v1",
+  "license": "CC-BY-4.0",
+  "player_intro": {
+    "tagline": "The lake has drawn back for one night, and the drowned chapel of Saint Merrow stands in the mud.",
+    "premise": "Every seven years the waters of Lake Orrin drain for a single night and the old chapel rises out of the silt, its bell still hanging. The fishers of Reedby say whoever rings it at midnight gets one answer from the drowned saint. This year the miller's daughter, Nell Tasker, walked out across the mud at dusk and has not come back. The water returns at dawn.",
+    "whats_at_stake": [
+      "If nobody brings Nell back before the water returns, she is gone with the chapel for another seven years.",
+      "Something in the chapel has been waiting a long time for the bell, and it is not the saint."
+    ],
+    "how_to_play": [
+      "Say what your character does. When it matches a move, Logos rolls 2d6 plus the right stat: 10 or more is a strong hit, 7 to 9 a hit with a cost, 6 or less and the GM makes a move.",
+      "End with a question to each other as often as you like. The GM always asks what you do next."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "lake_shore",
+    "title": "Mud Under the Moon",
+    "summary": "Where Lake Orrin should be, a plain of black mud stretches under a low moon, dotted with stranded fish and the ribs of old boats. A line of lanterns on poles marks the fishers' path toward a squat chapel half a mile out, its bell tower leaning. On the shore, the miller Garrow Tasker holds a lantern he has not dared to carry any further.",
+    "entity_ids": ["miller_garrow", "the_tide"]
+  },
+  "locations": [
+    {
+      "id": "lake_shore",
+      "name": "Reedby Shore",
+      "description": "A shingle beach with drying nets, an overturned boat used as a shrine, and the first of the lantern poles. The fishers stay here and will not step onto the mud."
+    },
+    {
+      "id": "mud_flats",
+      "name": "The Lakebed",
+      "description": "Knee-deep silt, sinkholes hidden under a crust of dry mud, and the wrecks of seven years of lost boats. Eels writhe in the pools. The lantern path wanders, and some poles lean the wrong way."
+    },
+    {
+      "id": "chapel_nave",
+      "name": "The Drowned Nave",
+      "description": "Pews thick with weed, a floor of slick tiles, and a mosaic of Saint Merrow holding a fish and a key. Water drips steadily from the rafters. Small, bare footprints lead toward the altar."
+    },
+    {
+      "id": "bell_tower",
+      "name": "The Leaning Tower",
+      "description": "A spiral stair with half its steps gone, climbing to a green bronze bell. The rope is new, braided from reeds. From the top the whole lakebed is visible, and so is the water creeping back at its edges."
+    },
+    {
+      "id": "crypt",
+      "name": "The Saint's Crypt",
+      "description": "Below the altar, a flooded vault of stone coffins. One stands open and dry. Candles burn on its lid without wax running."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "miller_garrow",
+      "name": "Garrow Tasker",
+      "description": "A broad, flour-pale miller with a lantern and a guilty silence about why his daughter went out alone.",
+      "wants": "Nell home safe, and nobody asking what question she meant to put to the saint."
+    },
+    {
+      "id": "nell_tasker",
+      "name": "Nell Tasker",
+      "description": "Fourteen, stubborn and soaked, found in the crypt kneeling by the dry coffin and talking to someone nobody else can see.",
+      "wants": "To learn whether her mother drowned by accident, as her father says, or not."
+    },
+    {
+      "id": "the_hollow_saint",
+      "name": "The Thing in Merrow's Coffin",
+      "description": "Wears the saint's face from the mosaic, speaks kindly, and never quite stands in the light. It has answered seven questions in seventy years, and each answer cost the asker something.",
+      "wants": "Someone to ring the bell at midnight and ask, so it can take its price and walk out with the water."
+    },
+    {
+      "id": "sister_wend",
+      "name": "Sister Wend",
+      "description": "An old hermit who lives in a boat wreck on the flats and remembers the chapel before it sank.",
+      "wants": "To keep the bell silent, as she promised the last priest, though she is too frail to climb the tower."
+    }
+  ],
+  "threats": [
+    {
+      "id": "the_tide",
+      "text": "The Returning Water: at dawn the lake comes back all at once. Anyone still on the lakebed or in the chapel is pulled under with it."
+    },
+    {
+      "id": "the_bell",
+      "text": "The Midnight Bell: if the bell is rung at midnight and a question asked, the thing in the coffin answers truly and takes a price of its choosing."
+    },
+    {
+      "id": "eel_pools",
+      "text": "The Eel Pools: hungry black eels as long as a man fill the deeper pools and lunge at anything that splashes."
+    }
+  ],
+  "gm_notes": [
+    "Length and shape: two to three hours in three acts. Act 1 is crossing the lakebed and meeting Sister Wend. Act 2 is the nave, the tower and finding Nell. Act 3 is midnight: the bell, the question, and getting out before dawn.",
+    "Stakes: Nell wants an answer about her mother's death. Garrow fears the answer. The thing in the coffin wants anyone to ask anything, so it can take its price and leave the lake.",
+    "The truth, found through Discern Realities, Spout Lore, Sister Wend or the crypt's carvings: the coffin never held the saint. The last priest sealed something there and sank the chapel on purpose to keep it asleep. The bell wakes it fully.",
+    "Ways to end it: (1) get Nell out without ringing the bell and outrun the water; (2) let the question be asked and pay the price, which is real and lasting; (3) break or muffle the bell so it can never ring again, which strands whatever is in the coffin, but angers it now.",
+    "Garrow's secret, if pressed with Parley or Discern Realities: his wife went onto the mud seven years ago to ask the saint for something, and he did not stop her. He does not know what she asked.",
+    "Pace the threats: show the water creeping in at the edges every half hour of table time, and let the eels or the mud put someone in a spot. Do not bring the water in early unless a miss calls for it.",
+    "Damage: eel bites are normal (d6). A fall from the tower stair or the coffin's anger is severe (d10). Cold water, cuts on old tiles and sinkhole scrapes are minor (d4).",
+    "Tone: quiet, eerie and sad, with warmth between the characters. The thing in the coffin is polite, patient and never lies, which is what makes it frightening."
+  ]
+}
