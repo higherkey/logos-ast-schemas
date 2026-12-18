@@ -90,7 +90,7 @@ function checkDungeonWorld(s, file) {
 }
 
 // Mirrors logos-core rules_engine.check_resolution so a bad file fails here, before any table loads it.
-const HELPERS = new Set(['sum', 'min', 'max', 'len', 'count']);
+const HELPERS = new Set(['sum', 'min', 'max', 'len', 'count', 'sum_ge', 'count_ge']);
 const WORDS = new Set(['and', 'or', 'not', 'if', 'else', 'true', 'false', 'True', 'False']);
 const TOKEN = /\s*(\/\/|==|!=|<=|>=|[-+*/%<>(),]|\d+|[A-Za-z_]\w*)/y;
 
@@ -127,8 +127,22 @@ function checkResolution(r, file) {
     if (typeof spec === 'string') {
       const m = /^(\d{0,2})d(\d{1,4})$/.exec(spec);
       if (!m || +(m[1] || 1) < 1 || +(m[1] || 1) > 50 || +m[2] < 1 || +m[2] > 1000) fail(file, `${where}.dice.${k}`, 'dice must be NdS with N 1-50 and S 1-1000');
-    } else if (spec && typeof spec === 'object' && isInt(spec.sides) && spec.sides >= 1 && spec.sides <= 1000) {
-      checkFormula(spec.count, inputNames, file, `${where}.dice.${k}.count`);
+    } else if (spec && typeof spec === 'object' && !Array.isArray(spec) && isInt(spec.sides) && spec.sides >= 1 && spec.sides <= 1000) {
+      for (const dk of Object.keys(spec))
+        if (!['count', 'sides', 'face_values'].includes(dk)) fail(file, `${where}.dice.${k}`, `unknown dice key "${dk}"`);
+      if (spec.count === undefined) fail(file, `${where}.dice.${k}`, 'dice object requires "count"');
+      else checkFormula(spec.count, inputNames, file, `${where}.dice.${k}.count`);
+      if (spec.face_values !== undefined) {
+        const fv = spec.face_values;
+        if (!fv || typeof fv !== 'object' || Array.isArray(fv)) {
+          fail(file, `${where}.dice.${k}.face_values`, 'face_values must be an object');
+        } else {
+          for (const [face, mapped] of Object.entries(fv)) {
+            if (!/^\d+$/.test(face) || +face < 1 || +face > spec.sides || !isInt(mapped) || mapped < -100 || mapped > 1000)
+              fail(file, `${where}.dice.${k}.face_values`, `invalid face_values entry "${face}": ${mapped}`);
+          }
+        }
+      }
     } else fail(file, `${where}.dice.${k}`, 'dice must be "NdS" or {"count": formula, "sides": S}');
   }
   const lists = new Set(Object.keys(dice));
@@ -147,7 +161,40 @@ function checkResolution(r, file) {
     if (!isInt(s.by)) fail(file, `${where}.shifts[${i}]`, 'shift needs an integer "by"');
     checkFormula(s.when, withTotal, file, `${where}.shifts[${i}]`, lists);
   }
+  const triggers = r.triggers ?? {};
+  if (triggers && (typeof triggers !== 'object' || Array.isArray(triggers))) fail(file, `${where}.triggers`, 'triggers must be an object');
+  else {
+    for (const [tname, texpr] of Object.entries(triggers)) {
+      checkFormula(texpr, withTotal, file, `${where}.triggers.${tname}`, lists);
+    }
+  }
   return tiers.map((t) => t.id);
+}
+
+function checkBaseSystem(s, file) {
+  requireKeys(s, ['id', 'title', 'version', 'license', 'attribution', 'moves', 'gm_moves', 'pregens'], file, s.id);
+  const moves = items(s.moves, file, 'moves');
+  const gmMoves = items(s.gm_moves, file, 'gm_moves');
+  const pregens = items(s.pregens, file, 'pregens');
+  uniqueIds([moves], file, 'move');
+  uniqueIds([gmMoves], file, 'gm_move');
+  uniqueIds([pregens], file, 'pregen');
+  if (!gmMoves.length) fail(file, 'gm_moves', 'must be non-empty');
+  if (!pregens.length) fail(file, 'pregens', 'must be non-empty');
+  for (const m of moves) {
+    requireKeys(m, ['id', 'name', 'description'], file, m.id);
+    if (!nonEmpty(m.description)) fail(file, m.id, 'empty description');
+    if (m.outcomes && typeof m.outcomes === 'object' && !Array.isArray(m.outcomes)) {
+      for (const [k, v] of Object.entries(m.outcomes)) if (!nonEmpty(v)) fail(file, m.id, `empty outcome "${k}"`);
+    }
+  }
+  for (const g of gmMoves) {
+    requireKeys(g, ['id', 'name', 'description'], file, g.id);
+    if (!nonEmpty(g.description)) fail(file, g.id, 'empty gm_move description');
+  }
+  for (const p of pregens) {
+    requireKeys(p, ['id', 'name', 'class_name', 'stats'], file, p.id);
+  }
 }
 
 const PF2E_DEGREES =['critical_success', 'success', 'failure', 'critical_failure'];
@@ -258,8 +305,13 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   for (const [k, v] of Object.entries(s.stats ?? {})) if (!nonEmpty(v)) fail(file, `stats.${k}`, 'needs a short description');
   const defenses = s.defenses ?? {};
   for (const [k, f] of Object.entries(defenses)) checkFormula(f, new Set(['value']), file, `defenses.${k}`);
-  for (const t of items(s.resolution?.tiers, file, 'resolution.tiers'))
-    if (t.gm !== undefined && (!['soft', 'hard'].includes(t.gm?.style) || !nonEmpty(t.gm?.fallback))) fail(file, `resolution.tiers.${t.id}`, 'gm needs style soft|hard and a fallback');
+  const gmMoveIds = new Set(items(s.gm_moves, file, 'gm_moves').map((g) => g.id));
+  for (const t of items(s.resolution?.tiers, file, 'resolution.tiers')) {
+    if (t.gm !== undefined) {
+      if (!['soft', 'hard'].includes(t.gm?.style) || !nonEmpty(t.gm?.fallback)) fail(file, `resolution.tiers.${t.id}`, 'gm needs style soft|hard and a fallback');
+      else if (!gmMoveIds.has(t.gm.fallback)) fail(file, `resolution.tiers.${t.id}`, `unknown fallback GM move "${t.gm.fallback}"`);
+    }
+  }
   for (const m of items(s.moves, file, 'moves')) {
     if (m.against !== undefined && !isInt(m.against) && m.against !== 'dc' && !(m.against in defenses)) fail(file, m.id, `against "${m.against}" is not a number, "dc" or a defense`);
     if (m.against === 'dc' && !s.dcs?.by_level) fail(file, m.id, 'against "dc" needs dcs.by_level');
@@ -312,6 +364,7 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
       if (keys.length !== tierIds.length || !tierIds.every((t) => keys.includes(t))) fail(file, m.id, `outcomes must be keyed by the tiers ${tierIds.join(', ')}`);
     }
   }
+  checkBaseSystem(s, file);
   if (entry.id === 'dungeon_world_v1') checkDungeonWorld(s, file);
   if (entry.id === 'pf2e_v1') checkPf2e(s, file);
 }
@@ -322,13 +375,28 @@ for (const f of readdirSync(join(root, 'schemas'))) {
   if (f.endsWith('.json') && f !== 'index.json' && !listed.has(`schemas/${f}`)) fail('schemas/index.json', null, `schemas/${f} is not listed`);
 }
 
+const listedCampaignDirs = new Set();
 for (const entry of items(campIndex?.campaigns, 'campaigns/index.json', 'campaigns')) {
+  listedCampaignDirs.add(entry.id);
   const p = load(entry.pack_file);
   if (!p) continue;
   campCount++;
   if (p.id !== entry.id) fail(entry.pack_file, entry.id, `id mismatch "${p.id}"`);
   if (p.system_id !== entry.system_id) fail(entry.pack_file, entry.id, 'system_id differs from campaigns/index.json');
+  if (entry.license_type && p.license !== entry.license_type) fail(entry.pack_file, entry.id, `license "${p.license}" differs from campaigns/index.json "${entry.license_type}"`);
+  for (const docFile of ['LICENSE', 'ATTRIBUTION.md']) {
+    try {
+      const content = readFileSync(join(root, 'campaigns', entry.id, docFile), 'utf8').trim();
+      if (!content) fail(`campaigns/${entry.id}/${docFile}`, entry.id, `${docFile} is empty`);
+    } catch {
+      fail(`campaigns/${entry.id}/${docFile}`, entry.id, `${docFile} is missing`);
+    }
+  }
   checkPack(p, entry.pack_file, schemaIds);
+}
+
+for (const d of readdirSync(join(root, 'campaigns'), { withFileTypes: true })) {
+  if (d.isDirectory() && !listedCampaignDirs.has(d.name)) fail('campaigns/index.json', null, `campaigns/${d.name} is not listed`);
 }
 
 if (errors.length) {
