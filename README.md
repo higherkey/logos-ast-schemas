@@ -20,4 +20,4 @@ Have an open-source SRD or custom ruleset schema to share?
 Submit a proposal using our [AST Schema Issue Template](https://github.com/higherkey/logos-ast-schemas/issues/new?template=submit_schema.md).
 
 ## 📄 Licensing
-All community AST schemas in this repository are irrevocably open-sourced under Creative Commons (CC-BY) or AGPLv3 licenses.
+The web catalog application (`index.html`, `styles.css`, `app.js`) is licensed under AGPLv3. Each AST schema and campaign pack carries its own open license (such as CC-BY 4.0, CC-BY 3.0, or ORC), specified inside each file's `license` field and campaign `LICENSE`/`ATTRIBUTION.md`.

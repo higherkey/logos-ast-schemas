@@ -18,18 +18,24 @@ async function loadCatalog() {
   } catch (err) {
     console.error('Error loading catalog:', err);
     document.getElementById('sidebar-list').innerHTML = `
-      <div style="padding: 16px; color: var(--text-muted);">
+      <div class="empty-state-msg">
         Unable to load schemas.
       </div>
     `;
   }
 }
 
+const SAFE_SCHEMA_FILE_RE = /^schemas\/[a-z0-9_.-]+\.json$/i;
+
+function isSafeSchemaFile(file) {
+  return typeof file === 'string' && SAFE_SCHEMA_FILE_RE.test(file) && !file.includes('..');
+}
+
 function renderSidebarList(schemas) {
   const container = document.getElementById('sidebar-list');
   if (!schemas || schemas.length === 0) {
     container.innerHTML = `
-      <div style="padding: 16px; color: var(--text-muted); font-size: 12px;">
+      <div class="empty-state-msg-sm">
         No systems match search.
       </div>
     `;
@@ -37,13 +43,14 @@ function renderSidebarList(schemas) {
   }
 
   container.innerHTML = schemas.map(s => `
-    <div class="sidebar-item ${s.id === selectedSchemaId ? 'active' : ''}" 
-         onclick="selectSchema('${s.id}')"
-         role="option"
-         aria-selected="${s.id === selectedSchemaId}">
+    <button type="button"
+            class="sidebar-item ${s.id === selectedSchemaId ? 'active' : ''}"
+            data-schema-id="${escapeHtml(s.id)}"
+            role="option"
+            aria-selected="${s.id === selectedSchemaId}">
       <span class="item-name">${escapeHtml(s.name)}</span>
-      <div class="item-meta">${escapeHtml(s.license_type)} • ${escapeHtml(s.version)}${s.moves_count ? ` • ${escapeHtml(String(s.moves_count))} moves` : ''}</div>
-    </div>
+      <div class="item-meta">${escapeHtml(s.license_type || '')} • ${escapeHtml(s.version || '')}${s.moves_count ? ` • ${escapeHtml(String(s.moves_count))} moves` : ''}</div>
+    </button>
   `).join('');
 }
 
@@ -51,7 +58,7 @@ function navigateTo(pageName) {
   const pages = ['overview', 'values', 'roadmap', 'registry'];
   pages.forEach(p => {
     const el = document.getElementById(`page-${p}`);
-    if (el) el.style.display = p === pageName ? (p === 'registry' ? 'flex' : 'block') : 'none';
+    if (el) el.classList.toggle('hidden', p !== pageName);
   });
 
   const links = document.querySelectorAll('.nav-link');
@@ -86,7 +93,7 @@ async function selectSchema(schemaId) {
   const pages = ['overview', 'values', 'roadmap', 'registry'];
   pages.forEach(p => {
     const el = document.getElementById(`page-${p}`);
-    if (el) el.style.display = p === 'registry' ? 'flex' : 'none';
+    if (el) el.classList.toggle('hidden', p !== 'registry');
   });
 
   const links = document.querySelectorAll('.nav-link');
@@ -108,11 +115,18 @@ async function selectSchema(schemaId) {
   const jsonBlock = document.getElementById('spec-json-code');
   const mechanicsBody = document.getElementById('spec-mechanics-body');
 
-  downloadBtn.href = schemaMeta.schema_file;
-  downloadBtn.setAttribute('download', `${schemaMeta.id}.json`);
+  const safeSchemaFile = isSafeSchemaFile(schemaMeta.schema_file) ? schemaMeta.schema_file : null;
+  if (safeSchemaFile) {
+    downloadBtn.href = safeSchemaFile;
+    downloadBtn.setAttribute('download', `${schemaMeta.id}.json`);
+  } else {
+    downloadBtn.removeAttribute('href');
+    downloadBtn.removeAttribute('download');
+  }
 
   copyBtn.onclick = () => {
-    const fullUrl = new URL(schemaMeta.schema_file, window.location.href).href;
+    if (!safeSchemaFile) return;
+    const fullUrl = new URL(safeSchemaFile, window.location.href).href;
     navigator.clipboard.writeText(fullUrl).then(() => {
       copyBtn.textContent = '✓ Copied Endpoint URL';
       setTimeout(() => copyBtn.textContent = 'Copy Endpoint URL', 2000);
@@ -123,7 +137,8 @@ async function selectSchema(schemaId) {
   switchSpecTab('json');
 
   try {
-    const res = await fetch(schemaMeta.schema_file);
+    if (!safeSchemaFile) throw new Error('Invalid schema file path');
+    const res = await fetch(safeSchemaFile);
     currentSchemaJson = await res.json();
     jsonBlock.textContent = JSON.stringify(currentSchemaJson, null, 2);
     renderOutcomeBranches(currentSchemaJson);
@@ -141,34 +156,37 @@ async function selectSchema(schemaId) {
 
 function renderOutcomeBranches(json) {
   const container = document.getElementById('spec-branches-container');
-  if (!json || !json.ast_nodes || !json.ast_nodes.evaluation) {
-    container.innerHTML = `
-      <div style="color: var(--text-muted); padding: 12px 0;">
-        No outcome branch visualizer available for this schema.
+  const evalObj = json?.ast_nodes?.evaluation;
+  const legacyBranches = evalObj ? (evalObj.branches || evalObj.base_calculation || evalObj.degree_eval || []) : [];
+
+  if (legacyBranches && legacyBranches.length > 0) {
+    container.innerHTML = legacyBranches.map(b => `
+      <div class="branch-item">
+        <div class="branch-cond">IF ${escapeHtml(JSON.stringify(b.condition))}</div>
+        <div class="branch-label">${escapeHtml(b.result || b.narrative || 'OUTCOME')}</div>
+        <div class="branch-text">${escapeHtml(b.narrative_outcome || b.narrative || '')}</div>
       </div>
-    `;
+    `).join('');
     return;
   }
 
-  const evalObj = json.ast_nodes.evaluation;
-  const branches = evalObj.branches || evalObj.base_calculation || evalObj.degree_eval || [];
-
-  if (!branches || branches.length === 0) {
-    container.innerHTML = `
-      <div style="color: var(--text-muted); padding: 12px 0;">
-        Schema uses specialized rule evaluation nodes. See JSON specification for complete AST definition.
+  const tiers = Array.isArray(json?.resolution?.tiers) ? json.resolution.tiers : [];
+  if (tiers.length > 0) {
+    container.innerHTML = tiers.map(t => `
+      <div class="branch-item">
+        <div class="branch-cond">WHEN ${escapeHtml(t.when || 'true')}</div>
+        <div class="branch-label">${escapeHtml(t.id || 'TIER')}</div>
+        <div class="branch-text">${escapeHtml(t.gm ? `GM move (${t.gm.style}): fallback ${t.gm.fallback}` : 'Deterministic resolution tier')}</div>
       </div>
-    `;
+    `).join('');
     return;
   }
 
-  container.innerHTML = branches.map(b => `
-    <div class="branch-item">
-      <div class="branch-cond">IF ${escapeHtml(JSON.stringify(b.condition))}</div>
-      <div class="branch-label">${escapeHtml(b.result || b.narrative || 'OUTCOME')}</div>
-      <div class="branch-text">${escapeHtml(b.narrative_outcome || b.narrative || '')}</div>
+  container.innerHTML = `
+    <div class="branches-empty">
+      No outcome branch visualizer available for this schema.
     </div>
-  `).join('');
+  `;
 }
 
 function switchSpecTab(tabName) {
@@ -178,9 +196,9 @@ function switchSpecTab(tabName) {
   const activeTab = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
   if (activeTab) activeTab.classList.add('active');
 
-  document.getElementById('tab-view-json').style.display = tabName === 'json' ? 'block' : 'none';
-  document.getElementById('tab-view-branches').style.display = tabName === 'branches' ? 'block' : 'none';
-  document.getElementById('tab-view-mechanics').style.display = tabName === 'mechanics' ? 'block' : 'none';
+  document.getElementById('tab-view-json').classList.toggle('hidden', tabName !== 'json');
+  document.getElementById('tab-view-branches').classList.toggle('hidden', tabName !== 'branches');
+  document.getElementById('tab-view-mechanics').classList.toggle('hidden', tabName !== 'mechanics');
 }
 
 function getFilteredSchemas() {
@@ -188,10 +206,10 @@ function getFilteredSchemas() {
 
   return catalogData.filter(s => {
     return !query || 
-      s.name.toLowerCase().includes(query) ||
-      s.description.toLowerCase().includes(query) ||
-      (s.engine_family && s.engine_family.toLowerCase().includes(query)) ||
-      s.license_type.toLowerCase().includes(query);
+      String(s.name || '').toLowerCase().includes(query) ||
+      String(s.description || '').toLowerCase().includes(query) ||
+      String(s.engine_family || '').toLowerCase().includes(query) ||
+      String(s.license_type || '').toLowerCase().includes(query);
   });
 }
 
@@ -201,6 +219,41 @@ function setupEventListeners() {
     searchInput.addEventListener('input', () => {
       const filtered = getFilteredSchemas();
       renderSidebarList(filtered);
+    });
+  }
+
+  document.querySelectorAll('[data-page], [data-nav]').forEach(el => {
+    el.addEventListener('click', event => {
+      const page = el.getAttribute('data-page') || el.getAttribute('data-nav');
+      if (!page) return;
+      if (el.tagName === 'A') event.preventDefault();
+      navigateTo(page);
+    });
+  });
+
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchSpecTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  const sidebarList = document.getElementById('sidebar-list');
+  if (sidebarList) {
+    sidebarList.addEventListener('click', event => {
+      const item = event.target.closest('.sidebar-item[data-schema-id]');
+      if (item) selectSchema(item.getAttribute('data-schema-id'));
+    });
+    sidebarList.addEventListener('keydown', event => {
+      const items = [...sidebarList.querySelectorAll('.sidebar-item[data-schema-id]')];
+      const idx = items.indexOf(document.activeElement);
+      if (idx < 0) return;
+      if (event.key === 'ArrowDown' && idx + 1 < items.length) {
+        event.preventDefault();
+        items[idx + 1].focus();
+      } else if (event.key === 'ArrowUp' && idx > 0) {
+        event.preventDefault();
+        items[idx - 1].focus();
+      }
     });
   }
 

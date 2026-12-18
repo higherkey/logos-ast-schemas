@@ -17,12 +17,12 @@
   <!-- Global Header Navbar -->
   <header class="app-header">
     <div class="brand-group">
-      <a class="brand" onclick="navigateTo('overview')">Project Logos</a>
-      <nav class="header-nav">
-        <a class="nav-link active" data-page="overview" onclick="navigateTo('overview')">Overview</a>
-        <a class="nav-link" data-page="values" onclick="navigateTo('values')">Values</a>
-        <a class="nav-link" data-page="roadmap" onclick="navigateTo('roadmap')">Roadmap</a>
-        <a class="nav-link" data-page="registry" onclick="navigateTo('registry')">AST Registry</a>
+      <a class="brand" href="#overview" data-nav="overview">Project Logos</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link active" href="#overview" data-page="overview">Overview</a>
+        <a class="nav-link" href="#values" data-page="values">Values</a>
+        <a class="nav-link" href="#roadmap" data-page="roadmap">Roadmap</a>
+        <a class="nav-link" href="#registry" data-page="registry">AST Registry</a>
       </nav>
     </div>
 
@@ -51,7 +51,7 @@
         <p class="component-desc">Public open-source catalog of system-agnostic rules ASTs (PbtA, Forged in the Dark, Pathfinder 2e SRD, d20 SRD). Free and transparent forever.</p>
       </div>
       <div>
-        <button class="btn btn-primary" onclick="navigateTo('registry')">Explore AST Registry &rarr;</button>
+        <button type="button" class="btn btn-primary" data-nav="registry">Explore AST Registry &rarr;</button>
       </div>
     </div>
 
@@ -67,7 +67,7 @@
   </div>
 
   <!-- PAGE 2: VALUES -->
-  <div id="page-values" class="page-container" style="display: none;">
+  <div id="page-values" class="page-container hidden">
     <h1 class="page-title">Core Mandates & Philosophy</h1>
     <p class="page-lead">Guiding architectural principles and ethical mandates behind Project Logos.</p>
 
@@ -95,7 +95,7 @@
   </div>
 
   <!-- PAGE 3: ROADMAP -->
-  <div id="page-roadmap" class="page-container" style="display: none;">
+  <div id="page-roadmap" class="page-container hidden">
     <h1 class="page-title">Project Roadmap & Milestones</h1>
     <p class="page-lead">Strategic milestones for the evolution of the Project Logos ecosystem.</p>
 
@@ -110,7 +110,7 @@
 
       <div class="milestone-card">
         <div class="milestone-header">
-          <span class="milestone-badge" style="color: var(--text-muted); background: transparent; border-color: var(--border-color);">MILESTONE 2 &bull; PLANNED</span>
+          <span class="milestone-badge milestone-badge-muted">MILESTONE 2 &bull; PLANNED</span>
           <h3 class="milestone-title">Automated Rulebook Ingestion & Player Studio</h3>
         </div>
         <p class="milestone-desc">Ingesting physical rulebooks directly into playable AST schemas using Neuro-Symbolic (NeSy) visual document parsing models and connecting them to first-party player character tools with Git-backed campaign timelines.</p>
@@ -118,7 +118,7 @@
 
       <div class="milestone-card">
         <div class="milestone-header">
-          <span class="milestone-badge" style="color: var(--text-muted); background: transparent; border-color: var(--border-color);">MILESTONE 3 &bull; FUTURE</span>
+          <span class="milestone-badge milestone-badge-muted">MILESTONE 3 &bull; FUTURE</span>
           <h3 class="milestone-title">Publisher Ecosystem & Multi-System Federation</h3>
         </div>
         <p class="milestone-desc">Partnering with commercial publishers for official storefront distribution channels, self-refining telemetry nodes, and expanding multi-system cross-play capabilities.</p>
@@ -127,7 +127,7 @@
   </div>
 
   <!-- PAGE 4: AST REGISTRY SUB-PAGE (With Sidebar) -->
-  <div id="page-registry" class="registry-body" style="display: none;">
+  <div id="page-registry" class="registry-body hidden">
     
     <!-- Sidebar Navigation -->
     <aside id="sidebar-nav" class="sidebar-nav">
@@ -147,7 +147,7 @@
     <main class="content-pane">
       
       <div class="back-bar">
-        <button class="btn btn-outline" onclick="navigateTo('overview')">&larr; Back to Project Hub</button>
+        <button type="button" class="btn btn-outline" data-nav="overview">&larr; Back to Project Hub</button>
       </div>
 
       <section class="spec-view">
@@ -163,9 +163,9 @@
         </div>
 
         <nav class="tab-nav">
-          <button class="tab-btn active" data-tab="json" onclick="switchSpecTab('json')">JSON Schema Specification</button>
-          <button class="tab-btn" data-tab="branches" onclick="switchSpecTab('branches')">Outcome Branches</button>
-          <button class="tab-btn" data-tab="mechanics" onclick="switchSpecTab('mechanics')">How This System Runs</button>
+          <button type="button" class="tab-btn active" data-tab="json">JSON Schema Specification</button>
+          <button type="button" class="tab-btn" data-tab="branches">Outcome Branches</button>
+          <button type="button" class="tab-btn" data-tab="mechanics">How This System Runs</button>
         </nav>
 
         <div id="spec-tab-content">
@@ -175,14 +175,14 @@
           </div>
 
           <!-- Outcome Branches View -->
-          <div id="tab-view-branches" style="display: none;">
+          <div id="tab-view-branches" class="hidden">
             <div id="spec-branches-container" class="branches-list"></div>
           </div>
 
           <!-- Mechanics Explanation View -->
-          <div id="tab-view-mechanics" style="display: none;">
-            <div style="padding: 12px 0;">
-              <p id="spec-mechanics-body" style="color: var(--text-secondary); line-height: 1.6;"></p>
+          <div id="tab-view-mechanics" class="hidden">
+            <div class="mechanics-panel">
+              <p id="spec-mechanics-body" class="mechanics-body"></p>
             </div>
           </div>
         </div>

@@ -14,4 +14,4 @@ reproduce the rulebook text.
 > Dungeon World by Sage LaTorra and Adam Koebel, CC BY 3.0
 > (https://creativecommons.org/licenses/by/3.0/). Dungeon World is a trademark of
 > its respective owners; this project is not affiliated with or endorsed by them.
-> Changes: moves, GM moves and outcomes are summarised and reworded; bonds are omitted.
+> Changes: moves, GM moves and outcomes are summarised and reworded.

@@ -12,7 +12,7 @@
       "license_type": "CC-BY-4.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Generic 2d6 + stat moves with Strong Hit (10+), Weak Hit (7-9) and Miss (6-), GM moves, damage dice and four after-the-Fall pregens, in original wording.",
+      "description": "Generic 2d6 + stat moves with Strong Hit (10+), Weak Hit (7-9) and Miss (6-), GM moves, damage dice and five after-the-Fall pregens, in original wording.",
       "schema_file": "schemas/pbta_v1.json",
       "function_contract": "pbta_eval(roll_total: int)",
       "operators": ["2d6", "add", "gte_10", "between_7_9", "lte_6"]
@@ -27,7 +27,7 @@
       "license_type": "CC-BY-3.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Dice pool action evaluation schema with Nd6 pools (2d6 keep-lowest at 0 rating), four outcome tiers, action/attribute fallback, GM consequences and four scoundrel pregens.",
+      "description": "Dice pool action evaluation schema with Nd6 pools (2d6 keep-lowest at 0 rating), four outcome tiers, action/attribute fallback, GM consequences and five scoundrel pregens.",
       "schema_file": "schemas/fitd_v1.json",
       "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
       "operators": ["dice_pool", "keep_highest", "keep_lowest", "multi_six_check"]
@@ -42,7 +42,7 @@
       "license_type": "ORC",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Pathfinder Second Edition rules summarised in original wording: four degrees of success with natural 20 / natural 1 shifts, three-action encounters, conditions, dying and Hero Points, and four level-1 pregenerated characters.",
+      "description": "Pathfinder Second Edition rules summarised in original wording: four degrees of success with natural 20 / natural 1 shifts, three-action encounters, conditions, dying and Hero Points, and five level-1 pregenerated characters.",
       "schema_file": "schemas/pf2e_v1.json",
       "function_contract": "pf2e_eval(roll_total: int, natural_roll: int, dc: int)",
       "operators": ["1d20", "degree_of_success", "nat_20_shift_up", "nat_1_shift_down"]
@@ -57,7 +57,7 @@
       "license_type": "CC-BY-4.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "5e System Reference Document rules summarised in original wording: 1d20 + modifier vs DC/AC, natural 20/1 criticals, one-action encounters, death saving throws and four level-1 pregens.",
+      "description": "5e System Reference Document rules summarised in original wording: 1d20 + modifier vs DC/AC, natural 20/1 criticals, one-action encounters, death saving throws and six level-1 pregens.",
       "schema_file": "schemas/d20_srd_v1.json",
       "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
       "operators": ["1d20", "gte_dc", "nat_20", "nat_1"]
@@ -72,7 +72,7 @@
       "license_type": "CC-BY-3.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Dungeon World basic moves, GM moves, damage dice and four pregenerated characters, summarised in original wording for GM-less table play.",
+      "description": "Dungeon World basic moves, GM moves, damage dice and five pregenerated characters, summarised in original wording for GM-less table play.",
       "schema_file": "schemas/dungeon_world_v1.json",
       "function_contract": "pbta_eval(roll_total: int)",
       "operators": ["2d6", "add", "gte_10", "between_7_9", "lte_6"]
