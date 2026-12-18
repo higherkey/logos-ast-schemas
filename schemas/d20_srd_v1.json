@@ -3,7 +3,7 @@
   "id": "d20_srd_v1",
   "title": "5e System Reference Rules (summarised)",
   "short_name": "5e SRD",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "license": "CC-BY-4.0",
   "attribution": "Rules summarised in original wording from the System Reference Document 5.1 (Wizards of the Coast LLC), used under Creative Commons Attribution 4.0 International (CC-BY-4.0). Not the original text.",
   "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
@@ -12,9 +12,9 @@
     "dice": {"d20": "1d20"},
     "total": "sum(d20) + modifier",
     "tiers": [
-      {"id": "critical_success", "when": "max(d20) == 20"},
-      {"id": "success", "when": "max(d20) != 1 and total >= dc"},
-      {"id": "failure", "when": "max(d20) != 1 and total < dc"},
+      {"id": "critical_success", "when": "max(d20) == 20 and total >= dc"},
+      {"id": "success", "when": "total >= dc"},
+      {"id": "failure", "when": "max(d20) != 1"},
       {"id": "critical_failure", "when": "true"}
     ]
   },
@@ -75,6 +75,17 @@
   "moves": [
     {
       "id": "attack", "name": "Attack", "attack": true, "against": "ac", "stat": "attack", "actions": 1,
+      "resolution": {
+        "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
+        "dice": {"d20": "1d20"},
+        "total": "sum(d20) + modifier",
+        "tiers": [
+          {"id": "critical_success", "when": "max(d20) == 20"},
+          {"id": "success", "when": "max(d20) != 1 and total >= dc"},
+          {"id": "failure", "when": "max(d20) != 1"},
+          {"id": "critical_failure", "when": "true"}
+        ]
+      },
       "effects": {"critical_success": {"damage": "weapon", "multiplier": 2}, "success": {"damage": "weapon"}},
       "description": "Make a melee or ranged weapon attack against a target's AC.",
       "outcomes": {
@@ -196,6 +207,17 @@
     },
     {
       "id": "death_save", "name": "Death Saving Throw", "stat": "none", "trigger_only": true, "dc_formula": "10", "actions": 0,
+      "resolution": {
+        "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
+        "dice": {"d20": "1d20"},
+        "total": "sum(d20) + modifier",
+        "tiers": [
+          {"id": "critical_success", "when": "max(d20) == 20"},
+          {"id": "success", "when": "max(d20) != 1 and total >= dc"},
+          {"id": "failure", "when": "max(d20) != 1"},
+          {"id": "critical_failure", "when": "true"}
+        ]
+      },
       "description": "Automatic check at the start of a dying character's turn against DC 10.",
       "outcomes": {
         "critical_success": "Natural 20: you rally and stabilise at once.",
@@ -288,6 +310,44 @@
       ],
       "gear": ["Quarterstaff", "Spellbook", "Component pouch", "Scholar's pack", "Chalk and ink"],
       "look": "Lean and watchful in a travel-worn indigo coat, ink on his knuckles and a brass astrolabe at his hip."
+    },
+    {
+      "id": "ranger", "class_name": "Ranger", "name": "Rowan Hale", "level": 1,
+      "ancestry": "Elf", "background": "Outlander",
+      "stats": {"STR": 1, "DEX": 3, "CON": 1, "INT": 0, "WIS": 2, "CHA": -1},
+      "max_hp": 11, "ac": 14, "speed": 30, "perception": 4,
+      "saves": {"STR": 3, "DEX": 5},
+      "skills": {"animal_handling": 4, "athletics": 3, "nature": 2, "perception": 4, "stealth": 5, "survival": 4},
+      "strikes": [
+        {"name": "Longbow", "attack": 5, "damage": "1d8+3 piercing"},
+        {"name": "Shortsword", "attack": 5, "damage": "1d6+3 piercing"}
+      ],
+      "feats": [
+        {"name": "Favored Enemy (Undead)", "description": "Advantage on Survival checks to track undead and on Intelligence checks to recall facts about them."},
+        {"name": "Natural Explorer (Mountains)", "description": "In mountains your group cannot get lost by mundane means, and you notice threats while you travel."},
+        {"name": "Keen Senses", "description": "Elves are proficient in Perception (already counted)."}
+      ],
+      "gear": ["Leather armour", "Longbow and 20 arrows", "Two shortswords", "Explorer's pack", "Hunting trap"],
+      "look": "Weathered green cloak, a longbow strung across the back and the patient stillness of someone used to waiting in the rain."
+    },
+    {
+      "id": "bard", "class_name": "Bard", "name": "Pell Tumbleworth", "level": 1,
+      "ancestry": "Halfling", "background": "Entertainer",
+      "stats": {"STR": -1, "DEX": 3, "CON": 1, "INT": 0, "WIS": 1, "CHA": 3},
+      "max_hp": 9, "ac": 14, "speed": 25, "perception": 1,
+      "saves": {"DEX": 5, "CHA": 5},
+      "skills": {"acrobatics": 5, "deception": 5, "insight": 3, "performance": 5, "persuasion": 5},
+      "strikes": [
+        {"name": "Rapier", "attack": 5, "damage": "1d8+3 piercing"},
+        {"name": "Dagger", "attack": 5, "damage": "1d4+3 piercing"}
+      ],
+      "spells": {"attack": 5, "dc": 13, "cantrips": ["Vicious Mockery (1d4 psychic, Wis save; target has disadvantage on its next attack)", "Minor Illusion"], "level_1": ["Healing Word (1d4+3 bonus action)", "Charm Person", "Faerie Fire", "Thunderwave (2d8 thunder, Con save)"]},
+      "feats": [
+        {"name": "Bardic Inspiration", "description": "Bonus action, 3 times per long rest: an ally within 60 ft gains a d6 to add to one roll in the next 10 minutes."},
+        {"name": "Lucky", "description": "Halflings reroll a natural 1 on an attack, ability check or save and use the new roll."}
+      ],
+      "gear": ["Leather armour", "Rapier", "Dagger", "Lute with a cracked soundboard", "Entertainer's pack", "A borrowed costume"],
+      "look": "Small and bright-eyed in a patched velvet jacket, a lute on one shoulder and a new rumour ready on the tip of the tongue."
     }
   ]
 }

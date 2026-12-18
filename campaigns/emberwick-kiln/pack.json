@@ -1,0 +1,164 @@
+{
+  "id": "emberwick-kiln",
+  "title": "The Kiln at Emberwick",
+  "system_id": "pf2e_v1",
+  "license": "CC-BY-4.0",
+  "party": {"level": 1, "size": 4, "length": "2-3 hours, in three acts"},
+  "player_intro": {
+    "tagline": "The great kiln that fires Emberwick's pottery has been burning for three days with nobody feeding it.",
+    "premise": "Emberwick is a hill village that lives by its pottery, all of it fired in one enormous brick kiln dug into the slope. Three days ago the kiln-master, Petra Coalhand, went inside to check a cracked flue and did not come out. Since then the kiln has burned hotter every night without a stick of fuel, and the village well has begun to steam. Petra's apprentice, Tamsin Fell, has scraped together 15 gold pieces and begs you to go into the kiln tunnels and find out what happened.",
+    "whats_at_stake": [
+      "If the kiln keeps heating, the hillside cracks and the village's homes, wells and workshops go with it.",
+      "Petra may still be alive somewhere in the tunnels, but nobody can stand the heat for long."
+    ],
+    "how_to_play": [
+      "Say what your character does. Logos picks the skill or Strike that fits and rolls a d20 plus your modifier against the DC.",
+      "Beat the DC by 10 for a critical success; miss it by 10 for a critical failure. A natural 20 or 1 moves the result one step.",
+      "In a fight you get three actions on your turn. Later attacks on the same turn take a penalty, so mix in other actions."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "kiln_yard",
+    "title": "Heat Shimmer on the Hill",
+    "summary": "Even at dusk the air over Emberwick wavers like a summer road. Racks of unfired pots stand abandoned around the kiln yard, and the great brick mouth of the kiln glows a dull orange. Tamsin Fell waits by the cooling trough with soot on her face and a ring of iron keys, and from somewhere deep inside the hill comes a slow, heavy breathing.",
+    "entity_ids": ["tamsin_fell", "rising_heat"]
+  },
+  "locations": [
+    {
+      "id": "kiln_yard",
+      "name": "The Kiln Yard",
+      "description": "A cobbled yard of drying racks, clay pits and a stone cooling trough. Iron doors lead into the stoking tunnel; a ladder climbs to the flue vents on the hilltop."
+    },
+    {
+      "id": "stoking_tunnel",
+      "name": "The Stoking Tunnel",
+      "description": "A brick passage under the firing chamber, lined with fuel stores and ash pits. The walls are too hot to touch, and small scuttling shapes move in the ash."
+    },
+    {
+      "id": "firing_chamber",
+      "name": "The Firing Chamber",
+      "description": "A domed hall of shelves stacked with glowing pots. The heat is fierce, and the floor near the back has split open over a red, breathing glow."
+    },
+    {
+      "id": "deep_vent",
+      "name": "The Deep Vent",
+      "description": "A natural cave below the kiln, older than the village. Warm crystals line the walls, and in the middle sleeps something made of living coal, with Petra's hammer stuck in its side."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tamsin_fell",
+      "name": "Tamsin Fell",
+      "description": "Petra's apprentice, sixteen, stubborn, and too scared of the heat to go in alone again.",
+      "wants": "Petra back alive, and to prove she can run the kiln if she has to."
+    },
+    {
+      "id": "petra_coalhand",
+      "name": "Petra Coalhand",
+      "description": "The kiln-master, a broad dwarf with burned forearms, trapped on a ledge in the deep vent and badly dehydrated.",
+      "wants": "To undo her mistake: she cracked the vent's old seal while fixing the flue."
+    },
+    {
+      "id": "elder_oswin",
+      "name": "Elder Oswin Marl",
+      "description": "The village elder, who remembers his grandmother's stories about why the kiln was built where it was.",
+      "wants": "To keep the village calm, and to avoid admitting that the old stories might be true."
+    }
+  ],
+  "creatures": [
+    {
+      "id": "ash_mite",
+      "name": "Ash Mite",
+      "level": -1,
+      "traits": ["animal", "fire", "small"],
+      "perception": 5,
+      "senses": ["darkvision"],
+      "ac": 15,
+      "saves": {"fortitude": 5, "reflex": 7, "will": 3},
+      "hp": 8,
+      "speed": "25 feet, burrow 10 feet (ash only)",
+      "skills": {"acrobatics": 6, "stealth": 7},
+      "strikes": [{"name": "Mandibles", "attack": 7, "damage": "1d4+1 piercing plus 1 fire", "traits": ["agile"]}],
+      "abilities": [{"name": "Ash Burst", "actions": "reaction", "description": "Trigger: the mite is reduced to 0 HP. It bursts into a cloud of hot ash; adjacent creatures attempt a DC 15 Fortitude save or are dazzled for 1 round."}],
+      "description": "A beetle the size of a cat, its shell glowing at the joints. They swarm out of the ash pits when disturbed."
+    },
+    {
+      "id": "cinder_wisp",
+      "name": "Cinder Wisp",
+      "level": 1,
+      "traits": ["elemental", "fire"],
+      "perception": 7,
+      "senses": ["darkvision"],
+      "ac": 16,
+      "saves": {"fortitude": 5, "reflex": 9, "will": 6},
+      "hp": 18,
+      "immunities": ["fire"],
+      "weaknesses": ["cold 3", "water 3"],
+      "speed": "fly 30 feet",
+      "skills": {"acrobatics": 8, "stealth": 8},
+      "strikes": [{"name": "Burning Touch", "attack": 9, "damage": "1d6+2 fire"}],
+      "abilities": [{"name": "Flare", "actions": "2", "description": "The wisp blazes brightly. Creatures within 10 feet attempt a DC 17 Reflex save, taking 2d4 fire damage (basic save). It can't Flare again for 1d4 rounds."}],
+      "description": "A drifting knot of flame shed by the sleeper below. Curious rather than cruel, it attacks anything that blocks its way to the cool air."
+    }
+  ],
+  "hazards": [
+    {
+      "id": "cracked_floor",
+      "name": "Cracked Firing Floor",
+      "level": 1,
+      "complexity": "simple",
+      "traits": ["environmental", "fire"],
+      "stealth": "DC 16 (trained) to spot the thin, glowing cracks",
+      "description": "A stretch of floor over the deep vent, baked thin and brittle.",
+      "disable": "Crafting DC 17 to brace it with kiln shelves, or Athletics DC 18 to break a safe path along the wall.",
+      "trigger": "A creature walks across the cracked section.",
+      "effect": "The floor gives way under the creature. It makes a DC 17 Reflex save. Success: it leaps clear. Failure: it falls 10 feet onto a ledge and takes 1d6 bludgeoning plus 1d6 fire damage. Critical failure: as failure, and it lands within reach of the sleeper."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ash_pit_swarm",
+      "name": "Mites in the Ash Pits",
+      "location_id": "stoking_tunnel",
+      "threat": "low",
+      "xp": 60,
+      "creatures": [{"creature_id": "ash_mite", "count": 3}],
+      "setup": "Three ash mites burrow under the ash pits and boil out when someone disturbs the fuel stores.",
+      "tactics": "They surround one target and bite. Each flees back into the ash below 3 HP.",
+      "avoid": "Soaking the ash with water from the cooling trough drives them deeper (Survival or Nature DC 14)."
+    },
+    {
+      "id": "wisps_in_the_dome",
+      "name": "Wisps in the Firing Chamber",
+      "location_id": "firing_chamber",
+      "threat": "moderate",
+      "xp": 80,
+      "creatures": [{"creature_id": "cinder_wisp", "count": 2}],
+      "hazards": ["cracked_floor"],
+      "setup": "Two cinder wisps drift among the glowing shelves, drawn to the flue the party opened behind them.",
+      "tactics": "They want to reach the open air. A wisp that is given a clear path to the flue leaves instead of fighting.",
+      "avoid": "Opening the flue vents on the hilltop first (Athletics DC 15 to force the rusted levers) lets the wisps drift out on their own."
+    }
+  ],
+  "threats": [
+    {
+      "id": "rising_heat",
+      "text": "The Rising Heat: the sleeper below stirs as it wakes. Each hour the tunnels grow hotter, and by dawn the hillside begins to crack."
+    },
+    {
+      "id": "the_sleeper",
+      "text": "The Coal Sleeper: an old, vast elemental creature sealed under the hill generations ago. It is not hostile, only waking, and its waking will burn Emberwick."
+    }
+  ],
+  "treasure": [
+    "Tamsin's payment: 15 gold pieces, and a set of fine pottery for each character.",
+    "On the ledge with Petra: her toolbelt, a minor healing potion, and a warm crystal from the vent worth 10 gold pieces."
+  ],
+  "gm_notes": [
+    "Length and shape: two to three hours. Act 1 is the yard and the stoking tunnel. Act 2 is the firing chamber, the wisps and the cracked floor. Act 3 is the deep vent: Petra, the sleeper and the hammer.",
+    "The sleeper is not a fight for level 1 characters. It is a problem to solve. Petra's hammer is wedged in the old seal; it needs to go back in the right place, not be pulled out.",
+    "Ways to end it: (1) reset the seal with Petra's help (Crafting or Religion DC 17, three successes before three failures); (2) soothe the sleeper back to rest with water, song and offerings (Nature, Performance or Diplomacy DC 18); (3) get Petra out and evacuate the village, leaving the kiln to burn itself out.",
+    "Elder Oswin knows the old story if asked kindly (Diplomacy DC 15): the kiln was built over the vent on purpose, to keep the sleeper fed and sleeping.",
+    "Heat: after every 10 minutes in the firing chamber or deep vent without protection, each character attempts a DC 15 Fortitude save or takes 1d4 fire damage. Water from the trough gives +1 to these saves for an hour."
+  ]
+}

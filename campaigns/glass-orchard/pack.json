@@ -1,0 +1,91 @@
+{
+  "id": "glass-orchard",
+  "title": "The Glass Orchard",
+  "system_id": "fitd_v1",
+  "license": "CC-BY-4.0",
+  "player_intro": {
+    "tagline": "Lift a living glass seed from a duchess's hothouse during her own masquerade.",
+    "premise": "Duchess Marisol Venn grows fruit of spun glass in a heated orchard above the Ashgate canal, and every seed is worth a city block. Tonight she throws a masquerade among the trees. Your fence, the old glassblower Oda Brisk, has a buyer for one seed, and the buyer pays only if it leaves the hothouse unbroken before the lamps go out at dawn.",
+    "whats_at_stake": [
+      "Oda owes the Ashgate Lamplighters more than she can pay, and the seed is her way out from under them.",
+      "The orchard's heat lines run on spirit-fire. Break the wrong pipe and the whole hothouse shatters, guests and all."
+    ],
+    "how_to_play": [
+      "Say what your scoundrel does in plain words. Logos picks the Action that fits and rolls that many d6, keeping the highest. At a rating of 0 you roll two and keep the lowest.",
+      "Two 6s is a Critical, a 6 is a Full Success, a 4 or 5 works with a cost, and 1 to 3 goes badly."
+    ]
+  },
+  "opening_scene": {
+    "location_id": "servants_gate",
+    "title": "Masks at the Servants' Gate",
+    "summary": "Snow falls on the copper roof of the Venn hothouse, melting before it lands. At the servants' gate a steward checks invitations by lantern light while porters carry in crates of iced wine. Through the fogged glass above, guests in animal masks drift between trees whose fruit catches the lamplight like water.",
+    "entity_ids": ["steward_pell", "heat_lines"]
+  },
+  "locations": [
+    {
+      "id": "servants_gate",
+      "name": "The Servants' Gate",
+      "description": "A brick arch under the hothouse, busy with porters, ice carts and a bored steward holding the guest list. A coal chute and a laundry door both lead inside."
+    },
+    {
+      "id": "masque_floor",
+      "name": "The Orchard Floor",
+      "description": "Gravel paths between glass trees, a string quartet on a raised dais, and some forty masked guests. Hired swordsmen in fox masks stand at each path's end."
+    },
+    {
+      "id": "boiler_vault",
+      "name": "The Boiler Vault",
+      "description": "Hissing iron pipes and a spirit-fire furnace tended by one stoker. Every heat line in the orchard runs from here, each one tagged with a brass number."
+    },
+    {
+      "id": "seed_house",
+      "name": "The Seed House",
+      "description": "A locked glass room at the orchard's heart. The seeds rest in a velvet case on a cold stone plinth that chimes if the weight on it changes."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "steward_pell",
+      "name": "Steward Arno Pell",
+      "description": "Thin, exact and tired, with a guest list he has already checked twice.",
+      "wants": "No gatecrashers, no scandal, and his wages paid before the duchess remembers he is owed them."
+    },
+    {
+      "id": "duchess_venn",
+      "name": "Duchess Marisol Venn",
+      "description": "A silver-masked hostess who knows the weight of every fruit on every tree.",
+      "wants": "To sell a seed to the Imperial envoy tonight and be the only grower in the city by spring."
+    },
+    {
+      "id": "stoker_quill",
+      "name": "Hettie Quill",
+      "description": "The boiler stoker, soot to the elbows, who has not been allowed upstairs in eleven years.",
+      "wants": "One look at the orchard she keeps alive, and a way out of the duchess's service."
+    },
+    {
+      "id": "oda_brisk",
+      "name": "Oda Brisk",
+      "description": "Your fence, an old glassblower with burn-scarred hands, waiting in a gondola under the canal bridge.",
+      "wants": "The seed whole and the Lamplighters off her back by morning."
+    }
+  ],
+  "threats": [
+    {
+      "id": "heat_lines",
+      "text": "The Heat Lines: the orchard lives on spirit-fire heat. Cut or crack the wrong pipe and the glass trees start to split."
+    },
+    {
+      "id": "fox_masks",
+      "text": "The Fox Masks: the duchess's hired swordsmen. They watch for anyone who leaves the dance floor alone."
+    },
+    {
+      "id": "envoy_deal",
+      "text": "The Envoy's Bid: at the stroke of three the duchess opens the seed house to show the Imperial envoy. After that the case is guarded until dawn."
+    }
+  ],
+  "gm_notes": [
+    "Play it as a heist with a clock: the envoy's bid at three o'clock. On a partial or bad result, move the clock, bring a fox mask closer or make the glass groan.",
+    "Ways in: talk past Steward Pell (Sway or Consort), go through the laundry or coal chute (Prowl), win Hettie Quill to your side in the boiler vault (Consort), or lower the heat in one line to clear a path (Tinker).",
+    "The plinth chimes when its weight changes. Swapping the seed for something of equal weight (Finesse) or quieting the chime (Attune) keeps the alarm silent."
+  ]
+}

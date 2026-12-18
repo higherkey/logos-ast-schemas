@@ -213,6 +213,18 @@
       ],
       "bonds": ["Hears the canal's drowned barges whispering before fog rolls in."],
       "look": "Pale eyes, salt-stiffened coat and copper wire woven through her braid."
+    },
+    {
+      "id": "hound", "class_name": "Hound", "name": "Tamsk Orrin",
+      "stats": {"insight": 2, "prowess": 1, "resolve": 1},
+      "skills": {"hunt": 2, "survey": 2, "prowl": 1, "consort": 1},
+      "max_hp": 9, "armor": 0, "damage_die": "d6",
+      "gear": ["Long rifle with a fine scope", "Spyglass", "Oilskin coat", "A tracking hound named Brindle"],
+      "class_moves": [
+        {"name": "Steady Aim", "description": "When you take your time lining up a shot from cover, your first hunt roll in the scene gains improved effect."}
+      ],
+      "bonds": ["Owes the Lamplighters' Guild for a rifle she still has not paid off."],
+      "look": "Narrow-eyed under a wide-brimmed hat, rain dripping off an oilskin coat, a lean hound pressed against her boots."
     }
   ],
   "ast_nodes": {

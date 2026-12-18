@@ -285,6 +285,28 @@
       "gear": ["Staff (bonded item)", "Spellbook bound in sharkskin", "Writing kit", "Scroll of Mending", "Cloak with too many inside pockets"],
       "hero_points": 1,
       "look": "Tall and grave, silver hair tied back with sail-cord, ink stains up to the wrist and spectacles he does not strictly need."
+    },
+    {
+      "id": "ranger", "class_name": "Ranger", "name": "Asha Venn", "level": 1,
+      "ancestry": "Human", "heritage": "Skilled Human", "background": "Hunter",
+      "stats": {"STR": 1, "DEX": 4, "CON": 2, "INT": 0, "WIS": 2, "CHA": 0},
+      "max_hp": 20, "ac": 18, "speed": 25,
+      "perception": 7, "saves": {"fortitude": 7, "reflex": 9, "will": 5}, "class_dc": 17,
+      "skills": {"acrobatics": 7, "athletics": 4, "intimidation": 3, "medicine": 5, "nature": 5, "stealth": 7, "survival": 5, "tanning_lore": 3},
+      "strikes": [
+        {"name": "Longbow", "attack": 7, "damage": "1d8 piercing", "traits": ["deadly d10", "volley 30 ft", "range 100 ft"]},
+        {"name": "Shortsword", "attack": 7, "damage": "1d6+1 piercing", "traits": ["agile", "finesse", "versatile S"]}
+      ],
+      "feats": [
+        {"name": "Hunt Prey", "kind": "class", "description": "One action: name a creature you can see or hear as your prey. You gain +2 to Perception to Seek it and to Survival to Track it."},
+        {"name": "Hunter's Edge: Precision", "kind": "class", "description": "The first time each round you hit your prey, deal an extra 1d8 precision damage."},
+        {"name": "Hunted Shot", "kind": "class", "description": "One action, once per round: make two ranged Strikes against your prey with a reload 0 weapon. Both count toward your multiple attack penalty only after both are made."},
+        {"name": "Cooperative Nature", "kind": "ancestry", "description": "You gain +4 to checks made to Aid."},
+        {"name": "Survey Wildlife", "kind": "skill", "description": "Spend 10 minutes studying an area to learn what creatures live nearby, then Recall Knowledge about one of them."}
+      ],
+      "gear": ["Longbow and 40 arrows", "Shortsword", "Leather armour", "Snare kit", "Bedroll and rations", "Signal whistle"],
+      "hero_points": 1,
+      "look": "Tall and sun-browned, hair cut short for the salt wind, with a longbow wrapped in oiled cloth and a falconer's glove she never takes off."
     }
   ],
   "ast_nodes": {

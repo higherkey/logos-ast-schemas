@@ -1,18 +1,18 @@
 {
   "catalog_version": "0.1.0",
-  "updated_at": "2026-07-30",
+  "updated_at": "2026-12-16",
   "schemas": [
     {
       "id": "pbta_v1",
-      "moves_count": 8,
+      "moves_count": 9,
       "name": "Powered by the Apocalypse",
       "engine_family": "2d6 Move System",
-      "version": "v0.1.0",
+      "version": "v0.2.0",
       "license": "Creative Commons Attribution 4.0",
       "license_type": "CC-BY-4.0",
       "status": "Community Baseline",
       "author": "Project Logos Community",
-      "description": "Standard 2d6 + Stat action evaluation schema with Strong Hit (10+), Weak Hit (7-9), and Miss (6-) outcome branches.",
+      "description": "Generic 2d6 + stat moves with Strong Hit (10+), Weak Hit (7-9) and Miss (6-), GM moves, damage dice and four after-the-Fall pregens, in original wording.",
       "schema_file": "schemas/pbta_v1.json",
       "function_contract": "pbta_eval(roll_total: int)",
       "operators": ["2d6", "add", "gte_10", "between_7_9", "lte_6"]
@@ -52,7 +52,7 @@
       "moves_count": 13,
       "name": "5e System Reference (SRD)",
       "engine_family": "d20 System",
-      "version": "v0.2.0",
+      "version": "v0.3.0",
       "license": "Creative Commons Attribution 4.0",
       "license_type": "CC-BY-4.0",
       "status": "Community Baseline",
