@@ -6,7 +6,7 @@
   "version": "v0.2.0",
   "license": "ORC",
   "attribution": "Rules summarised in original wording from Pathfinder Player Core (c) 2023 Paizo Inc. and Pathfinder GM Core (c) 2023 Paizo Inc., used under the ORC License. Not the original text. Not affiliated with or endorsed by Paizo Inc.",
-  "function_contract": "pf2e_eval(roll_total: int, natural_roll: int, dc: int)",
+  "function_contract": "rules_engine.resolve(resolution, inputs)",
   "resolution": {
     "inputs": {"modifier": {"min": -10, "max": 40}, "dc": {"min": 0, "max": 60, "required": true},
                "attack_number": {"min": 0, "max": 9}, "agile": {"min": 0, "max": 1}, "dying": {"min": 0, "max": 4}},
