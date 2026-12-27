@@ -14,7 +14,7 @@
       "author": "Project Logos Community",
       "description": "Generic 2d6 + stat moves with Strong Hit (10+), Weak Hit (7-9) and Miss (6-), GM moves, damage dice and five after-the-Fall pregens, in original wording.",
       "schema_file": "schemas/pbta_v1.json",
-      "function_contract": "pbta_eval(roll_total: int)",
+      "function_contract": "rules_engine.resolve(resolution, inputs)",
       "operators": ["2d6", "add", "gte_10", "between_7_9", "lte_6"]
     },
     {
@@ -29,7 +29,7 @@
       "author": "Project Logos Community",
       "description": "Dice pool action evaluation schema with Nd6 pools (2d6 keep-lowest at 0 rating), four outcome tiers, action/attribute fallback, GM consequences and five scoundrel pregens.",
       "schema_file": "schemas/fitd_v1.json",
-      "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
+      "function_contract": "rules_engine.resolve(resolution, inputs)",
       "operators": ["dice_pool", "keep_highest", "keep_lowest", "multi_six_check"]
     },
     {
@@ -44,7 +44,7 @@
       "author": "Project Logos Community",
       "description": "Pathfinder Second Edition rules summarised in original wording: four degrees of success with natural 20 / natural 1 shifts, three-action encounters, conditions, dying and Hero Points, and five level-1 pregenerated characters.",
       "schema_file": "schemas/pf2e_v1.json",
-      "function_contract": "pf2e_eval(roll_total: int, natural_roll: int, dc: int)",
+      "function_contract": "rules_engine.resolve(resolution, inputs)",
       "operators": ["1d20", "degree_of_success", "nat_20_shift_up", "nat_1_shift_down"]
     },
     {
@@ -74,7 +74,7 @@
       "author": "Project Logos Community",
       "description": "Dungeon World basic moves, GM moves, damage dice and five pregenerated characters, summarised in original wording for GM-less table play.",
       "schema_file": "schemas/dungeon_world_v1.json",
-      "function_contract": "pbta_eval(roll_total: int)",
+      "function_contract": "rules_engine.resolve(resolution, inputs)",
       "operators": ["2d6", "add", "gte_10", "between_7_9", "lte_6"]
     }
   ]
