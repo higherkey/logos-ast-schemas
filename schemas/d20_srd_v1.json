@@ -6,7 +6,7 @@
   "version": "v0.3.0",
   "license": "CC-BY-4.0",
   "attribution": "Rules summarised in original wording from the System Reference Document 5.1 (Wizards of the Coast LLC), used under Creative Commons Attribution 4.0 International (CC-BY-4.0). Not the original text.",
-  "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
+  "function_contract": "rules_engine.resolve(resolution, inputs)",
   "resolution": {
     "inputs": {"modifier": {"min": -5, "max": 20}, "dc": {"min": 1, "max": 40, "required": true}, "dying": {"min": 0, "max": 5}},
     "dice": {"d20": "1d20"},

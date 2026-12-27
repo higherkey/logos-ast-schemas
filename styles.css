@@ -273,6 +273,42 @@ body {
   line-height: 1.6;
 }
 
+.milestone-badge-muted {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: var(--border-color);
+}
+
+.mechanics-panel {
+  padding: 12px 0;
+}
+
+.mechanics-body {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.empty-state-msg {
+  padding: 16px;
+  color: var(--text-muted);
+}
+
+.empty-state-msg-sm {
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.branches-empty {
+  color: var(--text-muted);
+  padding: 12px 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
 /* AST Registry Sub-Page (Full Horizontal Name in Sidebar) */
 .registry-body {
   display: flex;
@@ -339,8 +375,14 @@ body {
 }
 
 .sidebar-item {
-  padding: 14px 16px;
+  width: 100%;
+  border: 0;
   border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 14px 16px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -471,12 +513,32 @@ body {
   color: var(--text-secondary);
 }
 
+.page-container.hidden,
+.registry-body.hidden,
+.hidden {
+  display: none;
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-  .header-nav {
-    display: none;
+  .app-header {
+    height: auto;
+    min-height: 52px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
-  
+
+  .brand-group {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   .registry-body {
     flex-direction: column;
   }

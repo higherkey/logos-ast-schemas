@@ -6,7 +6,7 @@
   "version": "v0.2.0",
   "license": "CC-BY-3.0",
   "attribution": "Blades in the Dark System Reference Document by John Harper (Evil Hat Productions), used under Creative Commons Attribution 3.0 (CC-BY-3.0). Summarised in original wording.",
-  "function_contract": "fitd_eval(rolls: List[int], is_zero_rating: bool = False)",
+  "function_contract": "rules_engine.resolve(resolution, inputs)",
   "resolution": {
     "inputs": {"modifier": {"min": 0, "max": 6}},
     "dice": {"pool": {"count": "modifier if modifier > 0 else 2", "sides": 6}},

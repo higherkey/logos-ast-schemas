@@ -6,7 +6,7 @@
   "version": "v0.2.0",
   "license": "CC-BY-4.0",
   "attribution": "Original wording by Project Logos. Basic move names follow Dungeon World by Sage LaTorra and Adam Koebel (CC BY 3.0); the 2d6 move structure follows the Powered by the Apocalypse family of games.",
-  "function_contract": "pbta_eval(roll_total: int)",
+  "function_contract": "rules_engine.resolve(resolution, inputs)",
   "resolution": {
     "inputs": {
       "modifier": {
