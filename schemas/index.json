@@ -1,6 +1,6 @@
 {
   "catalog_version": "0.1.0",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-27",
   "schemas": [
     {
       "id": "pbta_v1",
@@ -59,7 +59,7 @@
       "author": "Project Logos Community",
       "description": "5e System Reference Document rules summarised in original wording: 1d20 + modifier vs DC/AC, natural 20/1 criticals, one-action encounters, death saving throws and six level-1 pregens.",
       "schema_file": "schemas/d20_srd_v1.json",
-      "function_contract": "d20_eval(roll_total: int, dc: int, advantage_state: str = 'NORMAL')",
+      "function_contract": "rules_engine.resolve(resolution, inputs)",
       "operators": ["1d20", "gte_dc", "nat_20", "nat_1"]
     },
     {

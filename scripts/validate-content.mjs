@@ -304,7 +304,7 @@ for (const entry of items(schemaIndex?.schemas, 'schemas/index.json', 'schemas')
   // Any system with rules: move outcomes must be keyed by exactly its tier ids.
   for (const [k, v] of Object.entries(s.stats ?? {})) if (!nonEmpty(v)) fail(file, `stats.${k}`, 'needs a short description');
   const defenses = s.defenses ?? {};
-  for (const [k, f] of Object.entries(defenses)) checkFormula(f, new Set(['value']), file, `defenses.${k}`);
+  for (const [k, f] of Object.entries(defenses)) checkFormula(f, new Set(['value', 'actor', 'tn_base']), file, `defenses.${k}`);
   const gmMoveIds = new Set(items(s.gm_moves, file, 'gm_moves').map((g) => g.id));
   for (const t of items(s.resolution?.tiers, file, 'resolution.tiers')) {
     if (t.gm !== undefined) {

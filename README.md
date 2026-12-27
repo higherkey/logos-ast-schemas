@@ -14,6 +14,14 @@ View the live interactive catalog and inspect schemas directly at:
 - `index.html`, `styles.css`, `app.js` — Zero-dependency web dashboard for inspecting schemas and copying raw endpoint URLs.
 - `schemas/index.json` — Central catalog manifest listing all published AST schemas, versions, and licenses.
 - `schemas/*.json` — Individual AST schema definitions and node execution trees.
+- `campaigns/index.json` and `campaigns/*/` — Starter campaign packs, locations, NPCs, encounters, and per-pack license/attribution files.
+- `scripts/validate-content.mjs` — Zero-dependency validator checking schemas, formulas, move tiers, and campaign pack integrity.
+
+## ✅ Validation
+Run the content validator locally before opening a pull request:
+```bash
+node scripts/validate-content.mjs
+```
 
 ## 🤝 Contributing
 Have an open-source SRD or custom ruleset schema to share?
